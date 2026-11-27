@@ -366,3 +366,10 @@ footer {
 .poster-kart .onizleme { aspect-ratio: 2 / 3; }
 @media (max-width: 62rem) { .poster-izgara { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 @media (max-width: 40rem) { .poster-izgara { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+/* Kabuk Emri radyal menü videosu (2026-11-27) */
+.radyal-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 1.6rem;
+  border: 1px solid rgba(62,79,80,.7); border-radius: 10px; background: var(--zemin-2);
+}
+.radyal-emirler { margin-top: 1.4rem; }
