@@ -17,7 +17,7 @@ $$('.video-kutu').forEach(k => k.addEventListener('click', () => {
 const arka = $$('.arka video'), dugme = $('#arka-dugme'), azHareket = matchMedia('(prefers-reduced-motion: reduce)');
 const acilis = $('.hero .arka video'), dar = matchMedia('(max-width: 47.5rem)');
 let acik = !azHareket.matches && !navigator.connection?.saveData;
-const kaynak = () => { const v = dar.matches ? 'dik' : 'yatay'; if (acilis.dataset.secili === v) return; acilis.dataset.secili = v; acilis.poster = acilis.dataset[v] + '.jpg'; acilis.src = acilis.dataset[v] + '.mp4'; };
+const kaynak = () => { const v = dar.matches ? 'dik' : 'yatay'; if (acilis.dataset.secili === v) return; acilis.dataset.secili = v; acilis.poster = acilis.dataset[v] + '.jpg?v=2'; acilis.src = acilis.dataset[v] + '.mp4?v=2'; };
 function oynat() {
   for (const v of arka) {
     const r = v.closest('section').getBoundingClientRect(), gor = r.top < innerHeight * .9 && r.bottom > innerHeight * .1 && !document.hidden;
