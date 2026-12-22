@@ -14,32 +14,36 @@
     <link rel="apple-touch-icon" href="../gorsel/apple-touch-icon.png">
     <meta property="og:title" content="Parazit: Dead Shells">
     <meta property="og:description" content="When you die, it doesn't end. It continues in someone else.">
-    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/hero.jpg">
+    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-en.jpg">
     <meta property="og:url" content="https://yenidunyaworks.com/en/">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../style.css?v=20261127a">
+    <link rel="stylesheet" href="../style.css?v=20261222b">
+    <link rel="preload" href="../yazi/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="modulepreload" href="../sahne/sahne.js?v=20261222b">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
   </head>
-  <body>
+  <body class="ana-sayfa">
+    <canvas id="sahne" aria-hidden="true"></canvas>
 
     <header class="site-header">
       <div class="header-ic">
-        <a class="marka" href="#top" aria-label="Parazit: Dead Shells — home">
-          <img src="../gorsel/amblem.png" alt="" width="30" height="30">
+        <a class="marka" href="#top" aria-label="Parazit: Dead Shells">
+          <img src="../gorsel/amblem.png" alt="" width="34" height="34">
           <span>Parazit</span>
         </a>
         <nav aria-label="Sections">
           <a href="#video">Gameplay</a>
           <a href="#game">Game</a>
-          <a href="#how">How it plays</a>
           <a href="#story">Story</a>
           <a href="#ingame">In-game</a>
-          <a href="#status">Status</a>
           <a href="development.html">Development</a>
           <a href="press.html">Press kit</a>
           <a href="#contact">Contact</a>
+          <button type="button" id="ses" aria-pressed="false" data-ac="Sound on" data-kapa="Sound off">Sound on</button>
           <a class="dil" href="../" hreflang="tr" lang="tr">TR</a>
         </nav>
       </div>
@@ -47,22 +51,22 @@
 
     <main>
 
-      <section class="hero" id="top" aria-labelledby="game-title">
-        <div class="hero-gorsel">
-          <img src="../gorsel/hero.jpg"
-               alt="Parazit: Dead Shells — a purple current rises from a collapsing body in a dark facility corridor"
-               width="2200" height="710" fetchpriority="high">
+      <!-- CANLI SAHNE: data-sahne taşıyan bölümler saydamdır, arkadaki tuvali gösterir (sahne/sahne.js) -->
+      <section class="hero" id="top" data-sahne="ana" aria-labelledby="game-title">
+        <img class="hero-yedek" src="../gorsel/hero.jpg" alt="Parazit: Dead Shells — a purple current rises from a collapsing body in a dark facility corridor" width="2200" height="710" loading="lazy">
+        <div id="etiketler" role="group" aria-label="Bodies within range">
+          <button type="button" data-beden="hemsire"><b>Nurse</b><span>Her rooms become yours</span></button>
+          <button type="button" data-beden="teknisyen"><b>Technician</b><span>His clearance becomes yours</span></button>
+          <button type="button" data-beden="zirhli"><b>Armoured guard</b><span>His weapon becomes yours</span></button>
+          <button type="button" data-beden="isci"><b>Line worker</b><span>Nobody looks at you twice</span></button>
+          <button type="button" data-beden="porselen"><b>Porselen</b><span>Pure machine</span></button>
         </div>
         <div class="hero-alt">
+          <p class="oyun-ad">Parazit: Dead Shells</p>
           <h1 id="game-title" class="hero-cizgi">
             When you die, it doesn't end.<br><span class="vurgu">It continues in someone else.</span>
           </h1>
-          <div class="rozetler">
-            <span class="rozet one">Third-person stealth</span>
-            <span class="rozet">Unreal Engine 5.8</span>
-            <span class="rozet">English &amp; Turkish</span>
-            <span class="rozet">In development</span>
-          </div>
+          <p class="kunye">Third-person stealth · Unreal Engine 5.8 · English &amp; Turkish · In development</p>
           <!-- ANA BUTON (CTA) — bugün itch.io ücretsiz erken demo (28.11). Steam sayfası yayına girince YALNIZ bu <a> değişir:
                href  -> https://store.steampowered.com/app/<APP_ID>/
                metin -> Wishlist on Steam
@@ -71,25 +75,35 @@
             <a class="buton-ana" href="https://newworldynd.itch.io/parazit-dead-shells" target="_blank" rel="noopener">Free demo on itch.io</a>
             <a class="buton-ikincil" href="#video">Watch gameplay · 3:19</a>
           </div>
+          <p class="demo-bilgi">Windows 10/11 · about 9 GB download · GTX 1050 Ti (4 GB) and 16 GB RAM or better</p>
+          <div class="sahne-durum">
+            <p id="sahne-satir" aria-live="polite" data-ilk="Touch a body and jump into it." data-kabuk="Shells left behind: #" data-son="No bodies left to jump into." data-ret="Porselen is pure machine. There is no one inside to jump into.">Touch a body and jump into it.</p>
+            <button type="button" id="sahne-yeniden" hidden>Start over</button>
+          </div>
         </div>
       </section>
 
+      <div class="dolu">
+        <figure class="dongu">
+          <video id="dongu" muted loop playsinline preload="none" poster="../gorsel/oynanis-dongu.jpg" width="1280" height="720" aria-label="In-game footage: jumping from a nurse to a staff member, then into an armoured guard">
+            <source src="../gorsel/oynanis-dongu.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>This is the game.</b> A silent cut from a development build. The full video is below.</figcaption>
+        </figure>
       <section class="bolum video-bolum" id="video" aria-labelledby="video-heading">
-        <p class="ust-etiket">Gameplay</p>
         <h2 id="video-heading">Gameplay Reveal</h2>
         <p class="video-altbilgi"><b>Work in progress</b> — footage from active development</p>
-        <div class="video-kutu" role="button" tabindex="0" data-baslik="Parazit: Dead Shells — gameplay reveal">
+        <button type="button" class="video-kutu" data-baslik="Parazit: Dead Shells — gameplay reveal">
           <img src="../gorsel/video-poster.jpg?v=20261011b" alt="A purple current jumps from a collapsing woman to a man crouching behind her in a bright medical bay" width="1280" height="720" loading="lazy">
           <span class="video-oynat">
             <span class="daire" aria-hidden="true"></span>
             <span class="etiket">Watch the reveal</span>
             <span class="sure">3 min 19 sec · with sound · pre-alpha</span>
           </span>
-        </div>
+        </button>
       </section>
 
       <section class="bolum" id="game" aria-labelledby="game-heading">
-        <p class="ust-etiket">What this is</p>
         <h2 id="game-heading">A body is a tool, an identity is a key</h2>
         <div>
           <article>
@@ -98,45 +112,53 @@
           </article>
         </div>
       </section>
+      </div>
 
-      <section class="bolum" id="how" aria-labelledby="how-heading">
-        <p class="ust-etiket">How it plays</p>
-        <h2 id="how-heading">Three rules</h2>
-        <p class="kural-giris">Move quietly. Take the right body. Then live with what you left behind.</p>
-        <div class="kartlar">
-          <article class="kart">
+      <section class="nasil" id="how" data-sahne="nasil" aria-labelledby="how-heading">
+        <div class="sahne-ic">
+          <div class="nasil-giris">
+            <h2 id="how-heading">Three rules</h2>
+            <p class="kural-giris">Move quietly. Take the right body. Then live with what you left behind.</p>
+          </div>
+          <article class="adim" data-adim="0">
             <h3>Jump</h3>
             <p>Take a body within range. The shell you leave behind drops where it stands and stays there as evidence — who fell, and where, is a trail for whoever is looking for you.</p>
           </article>
-          <article class="kart">
+          <article class="adim" data-adim="1">
             <h3>Read</h3>
             <p>Every body opens a different door. A technician's clearance, a guard's weapon, the room a nurse can walk into. Being in the wrong place in the wrong body is how you get noticed.</p>
           </article>
-          <article class="kart">
+          <article class="adim" data-adim="2">
             <h3>Spend</h3>
             <p>Shells run out. The body you stay in wears down, gets recognised, gets hunted. Knowing when to leave matters as much as knowing where to go next.</p>
           </article>
         </div>
       </section>
 
+      <section class="emir" id="shellcommand" data-sahne="emir" aria-labelledby="shellcommand-heading">
+        <div class="sahne-ic">
+          <div class="emir-metin">
+            <h2 id="shellcommand-heading">The body you leave behind takes one last order</h2>
+        <p>Right before you jump, you choose what the shell you're abandoning will do. Your choice changes how those around you react after the jump.</p>
+          <div id="emirler" role="group" aria-label="Last order">
+            <button type="button" data-emir="cok"><b>Collapse</b><span>Your old body drops. When things are calm, it briefly distracts those nearby and makes your new body less conspicuous.</span></button>
+            <button type="button" data-emir="cildir"><b>Frenzy</b><span>Your old body attacks those around it and draws attention. Your new body can get hurt too.</span></button>
+            <button type="button" data-emir="yaril"><b>Rupture</b><span>After a short delay, your old body explodes and damages its surroundings. The body you jumped into takes no damage from that blast.</span></button>
+          </div>
+          </div>
+        </div>
+      </section>
 
-      <section class="bolum" id="shellcommand" aria-labelledby="shellcommand-heading">
-        <p class="ust-etiket">Shell Command</p>
-        <h2 id="shellcommand-heading">The body you leave behind takes one last order</h2>
-        <p>Right before you jump, you choose what the shell you're abandoning will do. Every command costs essence and changes how your jump plays out.</p>
+      <div class="dolu">
+        <div class="bolum">
         <video class="radyal-video" controls muted loop playsinline preload="none" poster="../gorsel/radial-poster.jpg" width="1280" height="720" aria-label="Shell Command radial menu: cycling through commands, choosing Collapse and jumping into a technician">
           <source src="../gorsel/radial.mp4" type="video/mp4">
         </video>
         <p class="video-altbilgi"><b>In-game capture</b> — unedited footage from development.</p>
-        <ul class="liste radyal-emirler">
-          <li><strong>Collapse</strong> — your old body drops, briefly distracting nearby enemies and making your new body harder to notice.</li>
-          <li><strong>Frenzy</strong> — your old body attacks wildly and draws every eye. Your new body can get hurt too.</li>
-          <li><strong>Rupture</strong> — your old body explodes, damaging its surroundings. The body you jump into is spared from the blast.</li>
-        </ul>
-      </section>
+        </div>
+      </div>
 
-      <section class="bolum" id="story" aria-labelledby="story-heading">
-        <p class="ust-etiket">The story</p>
+      <section class="mezar" data-sahne="mezar" id="story" aria-labelledby="story-heading">
         <h2 id="story-heading">What remains of a person</h2>
         <div class="hikaye">
           <p class="hikaye-acilis">In Karya, taking another body is the easy part. Being seen doing it is what ends you.</p>
@@ -149,56 +171,55 @@
         </div>
       </section>
 
+      <div class="dolu">
       <section class="bolum" id="ingame" aria-labelledby="ingame-heading">
-        <p class="ust-etiket">In-game</p>
         <h2 id="ingame-heading">What's on screen</h2>
         <p>Frames taken in the game's photo mode, with no editing after capture. Development is ongoing and the look may change.</p>
         <div class="oyun-izgara">
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-1.jpg" alt="A wooden walkway in a rocky chasm, Karya's vertical lights in the distance, two people in front" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-1.jpg" alt="A wooden walkway in a rocky chasm, Karya's vertical lights in the distance, two people in front" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>On Karya's edge.</b> From the smugglers' walkway, the city's lights come into view for the first time.</figcaption>
           </figure>
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-2.jpg" alt="A worker walking down a bright white laboratory corridor, staff further ahead" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-2.jpg" alt="A worker walking down a bright white laboratory corridor, staff further ahead" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>Meridyen.</b> Bright, quiet, sterile. Every body walking through it is a door.</figcaption>
           </figure>
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-3.jpg" alt="A man walking behind a large cargo crate on an industrial conveyor line" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-3.jpg" alt="A man walking behind a large cargo crate on an industrial conveyor line" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>Machines do the heavy work.</b> People are the waste.</figcaption>
           </figure>
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-4.jpg" alt="A technician looking down at a conveyor line in an old, orange-lit facility hall" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-4.jpg" alt="A technician looking down at a conveyor line in an old, orange-lit facility hall" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>Every body has its clearance.</b> A technician walks where an ordinary worker can't.</figcaption>
           </figure>
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-5.jpg" alt="A wide hangar full of barricades and crates, armed guards" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-5.jpg" alt="A wide hangar full of barricades and crates, armed guards" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>A crowded room has many exits.</b> Every guard could be the next shell.</figcaption>
           </figure>
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-6.jpg" alt="A green-armoured soldier facing a white four-legged robot with claws" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-6.jpg" alt="A green-armoured soldier facing a white four-legged robot with claws" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>Porselen.</b> Pure machine: there is no one inside to jump into. Only the environment can stop it.</figcaption>
           </figure>
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-7.jpg" alt="A tall hangar with red and blue girders, an orange laser beam reaching the ceiling" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-7.jpg" alt="A tall hangar with red and blue girders, an orange laser beam reaching the ceiling" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>The laser hangar.</b> A giant cutting line above, guards below.</figcaption>
           </figure>
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-8.jpg" alt="A dig site with a crane in the middle of a forest at night, wide view from above" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-8.jpg" alt="A dig site with a crane in the middle of a forest at night, wide view from above" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>Night shift.</b> A dig site in the middle of the forest; the patrols know every path and every face.</figcaption>
           </figure>
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-9.jpg" alt="A worker in a hard hat in a narrow, timber-braced mine tunnel" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-9.jpg" alt="A worker in a hard hat in a narrow, timber-braced mine tunnel" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>The mine.</b> Hard hat, vest, dust. In this shell nobody looks at you twice.</figcaption>
           </figure>
           <figure class="oyun-kare">
-            <img src="../gorsel/oyun-10.jpg" alt="Rows of white stones on a misty hillside, a man in front" loading="lazy" width="1600" height="900">
+            <button type="button" title="Enlarge"><img src="../gorsel/oyun-10.jpg" alt="Rows of white stones on a misty hillside, a man in front" loading="lazy" width="1600" height="900"></button>
             <figcaption><b>The hillside cemetery.</b> In Karya, nobody dies. They disappear.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="bolum" id="status" aria-labelledby="status-heading">
-        <p class="ust-etiket">Status</p>
         <h2 id="status-heading">Where we are</h2>
         <dl class="durum-izgara">
           <div class="durum-kutu">
@@ -207,7 +228,7 @@
           </div>
           <div class="durum-kutu">
             <dt>Early demo</dt>
-            <dd>Free Windows demo<small>Available on <a href="https://newworldynd.itch.io/parazit-dead-shells">itch.io</a></small></dd>
+            <dd>Free Windows demo<small>Available on <a href="https://newworldynd.itch.io/parazit-dead-shells">itch.io</a><br>About 9 GB download · GTX 1050 Ti (4 GB), 16 GB RAM or better</small></dd>
           </div>
           <div class="durum-kutu">
             <dt>Languages</dt>
@@ -221,11 +242,18 @@
         <p class="not">If you want to know how it's built, what it's verified with and what has been produced so far, see <a href="development.html">the development page</a>.</p>
       </section>
 
+      <section class="bolum" id="haber" aria-labelledby="haber-baslik">
+        <h2 id="haber-baslik">Know when a new build lands</h2>
+        <p>Follow the game on itch.io and new builds reach you as a notification. Announcements also go out on X.</p>
+        <div class="cta-satir">
+          <a class="buton-ana" href="https://newworldynd.itch.io/parazit-dead-shells" target="_blank" rel="noopener">Follow on itch.io</a>
+          <a class="buton-ikincil" href="https://x.com/parazitgame" target="_blank" rel="noopener">Follow on X</a>
+        </div>
+      </section>
 
       <section class="bolum" id="contact" aria-labelledby="contact-heading">
-        <p class="ust-etiket">Contact</p>
         <h2 id="contact-heading">Get in touch</h2>
-        <p>Press, publishing and collaboration enquiries are welcome. As the demo gets closer, announcements go out here and on X first.</p>
+        <p>Press, publishing and collaboration enquiries are welcome.</p>
         <div class="iletisim-satir">
           <span class="studyo">YenidunyaWorks</span>
           <a href="mailto:contact@yenidunyaworks.com">contact@yenidunyaworks.com</a>
@@ -239,6 +267,7 @@
         <h2 id="screen-heading">Film &amp; television</h2>
         <p>Parazit: Dead Shells is an original IP. A short screen adaptation overview is available on request for representation and production enquiries: <a href="mailto:contact@yenidunyaworks.com">contact@yenidunyaworks.com</a></p>
       </section>
+      </div>
 
     </main>
 
@@ -247,21 +276,11 @@
       <span>Parazit: Dead Shells · Parazit: Ölü Kabuklar</span>
     </footer>
 
+    <dialog id="buyuk">
+      <img src="../gorsel/oyun-1.jpg" alt="" width="1600" height="900" loading="lazy">
+      <div><p></p><button type="button" data-yon="-1" aria-label="Previous frame">←</button><button type="button" data-yon="1" aria-label="Next frame">→</button><button type="button" data-kapat>Close</button></div>
+    </dialog>
 
-    <script>
-      document.querySelectorAll('.video-kutu').forEach(function (kutu) {
-        kutu.addEventListener('click', function () {
-          if (kutu.dataset.acildi) return;
-          kutu.dataset.acildi = '1';
-          var f = document.createElement('iframe');
-          f.src = 'https://www.youtube-nocookie.com/embed/Xdeb_gDD3Rw?autoplay=1&rel=0';
-          f.title = kutu.dataset.baslik || 'Gameplay';
-          f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; web-share';
-          f.setAttribute('allowfullscreen', '');
-          kutu.innerHTML = '';
-          kutu.appendChild(f);
-        });
-      });
-    </script>
+    <script type="module" src="../sahne/sayfa.js?v=20261222b"></script>
   </body>
 </html>

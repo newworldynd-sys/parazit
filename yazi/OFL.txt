@@ -1,0 +1,7 @@
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Copyright 2019 IBM Corp. All rights reserved.
+Copyright 2017 IBM Corp. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org
+The files here are Latin/Turkish subsets of the original fonts, converted to WOFF2.
