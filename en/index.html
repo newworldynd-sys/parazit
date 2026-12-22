@@ -14,20 +14,18 @@
     <link rel="apple-touch-icon" href="../gorsel/apple-touch-icon.png">
     <meta property="og:title" content="Parazit: Dead Shells">
     <meta property="og:description" content="When you die, it doesn't end. It continues in someone else.">
-    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-en.jpg">
+    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-en.jpg?v=20261222c">
     <meta property="og:url" content="https://yenidunyaworks.com/en/">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="../style.css?v=20261222b">
+    <link rel="stylesheet" href="../style.css?v=20261222c">
     <link rel="preload" href="../yazi/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="modulepreload" href="../sahne/sahne.js?v=20261222b">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
   </head>
   <body class="ana-sayfa">
-    <canvas id="sahne" aria-hidden="true"></canvas>
 
     <header class="site-header">
       <div class="header-ic">
@@ -43,7 +41,6 @@
           <a href="development.html">Development</a>
           <a href="press.html">Press kit</a>
           <a href="#contact">Contact</a>
-          <button type="button" id="ses" aria-pressed="false" data-ac="Sound on" data-kapa="Sound off">Sound on</button>
           <a class="dil" href="../" hreflang="tr" lang="tr">TR</a>
         </nav>
       </div>
@@ -51,16 +48,9 @@
 
     <main>
 
-      <!-- CANLI SAHNE: data-sahne taşıyan bölümler saydamdır, arkadaki tuvali gösterir (sahne/sahne.js) -->
-      <section class="hero" id="top" data-sahne="ana" aria-labelledby="game-title">
-        <img class="hero-yedek" src="../gorsel/hero.jpg" alt="Parazit: Dead Shells — a purple current rises from a collapsing body in a dark facility corridor" width="2200" height="710" loading="lazy">
-        <div id="etiketler" role="group" aria-label="Bodies within range">
-          <button type="button" data-beden="hemsire"><b>Nurse</b><span>Her rooms become yours</span></button>
-          <button type="button" data-beden="teknisyen"><b>Technician</b><span>His clearance becomes yours</span></button>
-          <button type="button" data-beden="zirhli"><b>Armoured guard</b><span>His weapon becomes yours</span></button>
-          <button type="button" data-beden="isci"><b>Line worker</b><span>Nobody looks at you twice</span></button>
-          <button type="button" data-beden="porselen"><b>Porselen</b><span>Pure machine</span></button>
-        </div>
+      <!-- ARKA PLAN VİDEOLARI: tools/site_video_kur.py fragmandan keser; oynatma sayfa.js -->
+      <section class="hero" id="top" aria-labelledby="game-title">
+        <div class="arka" aria-hidden="true"><video muted loop playsinline preload="none" poster="../gorsel/acilis.jpg" data-yatay="../gorsel/acilis" data-dik="../gorsel/acilis-dik"></video></div>
         <div class="hero-alt">
           <p class="oyun-ad">Parazit: Dead Shells</p>
           <h1 id="game-title" class="hero-cizgi">
@@ -76,20 +66,11 @@
             <a class="buton-ikincil" href="#video">Watch gameplay · 3:19</a>
           </div>
           <p class="demo-bilgi">Windows 10/11 · about 9 GB download · GTX 1050 Ti (4 GB) and 16 GB RAM or better</p>
-          <div class="sahne-durum">
-            <p id="sahne-satir" aria-live="polite" data-ilk="Touch a body and jump into it." data-kabuk="Shells left behind: #" data-son="No bodies left to jump into." data-ret="Porselen is pure machine. There is no one inside to jump into.">Touch a body and jump into it.</p>
-            <button type="button" id="sahne-yeniden" hidden>Start over</button>
-          </div>
+          <button type="button" id="arka-dugme" data-dur="Pause video" data-oynat="Play video" hidden>Pause video</button>
         </div>
       </section>
 
       <div class="dolu">
-        <figure class="dongu">
-          <video id="dongu" muted loop playsinline preload="none" poster="../gorsel/oynanis-dongu.jpg" width="1280" height="720" aria-label="In-game footage: jumping from a nurse to a staff member, then into an armoured guard">
-            <source src="../gorsel/oynanis-dongu.mp4" type="video/mp4">
-          </video>
-          <figcaption><b>This is the game.</b> A silent cut from a development build. The full video is below.</figcaption>
-        </figure>
       <section class="bolum video-bolum" id="video" aria-labelledby="video-heading">
         <h2 id="video-heading">Gameplay Reveal</h2>
         <p class="video-altbilgi"><b>Work in progress</b> — footage from active development</p>
@@ -114,7 +95,8 @@
       </section>
       </div>
 
-      <section class="nasil" id="how" data-sahne="nasil" aria-labelledby="how-heading">
+      <section class="nasil" id="how" aria-labelledby="how-heading">
+        <div class="arka" aria-hidden="true"><div class="arka-ic"><video muted loop playsinline preload="none" poster="../gorsel/kural-sicra.jpg" src="../gorsel/kural-sicra.mp4" data-adim-video class="acik"></video><video muted loop playsinline preload="none" poster="../gorsel/kural-oku.jpg" src="../gorsel/kural-oku.mp4" data-adim-video></video><video muted loop playsinline preload="none" poster="../gorsel/kural-harca.jpg" src="../gorsel/kural-harca.mp4" data-adim-video></video></div></div>
         <div class="sahne-ic">
           <div class="nasil-giris">
             <h2 id="how-heading">Three rules</h2>
@@ -135,16 +117,17 @@
         </div>
       </section>
 
-      <section class="emir" id="shellcommand" data-sahne="emir" aria-labelledby="shellcommand-heading">
+      <section class="emir" id="shellcommand" aria-labelledby="shellcommand-heading">
+        <div class="arka" aria-hidden="true"><div class="arka-ic"><video muted loop playsinline preload="none" poster="../gorsel/emir.jpg" src="../gorsel/emir.mp4"></video></div></div>
         <div class="sahne-ic">
           <div class="emir-metin">
             <h2 id="shellcommand-heading">The body you leave behind takes one last order</h2>
         <p>Right before you jump, you choose what the shell you're abandoning will do. Your choice changes how those around you react after the jump.</p>
-          <div id="emirler" role="group" aria-label="Last order">
-            <button type="button" data-emir="cok"><b>Collapse</b><span>Your old body drops. When things are calm, it briefly distracts those nearby and makes your new body less conspicuous.</span></button>
-            <button type="button" data-emir="cildir"><b>Frenzy</b><span>Your old body attacks those around it and draws attention. Your new body can get hurt too.</span></button>
-            <button type="button" data-emir="yaril"><b>Rupture</b><span>After a short delay, your old body explodes and damages its surroundings. The body you jumped into takes no damage from that blast.</span></button>
-          </div>
+          <ul id="emirler">
+            <li><b>Collapse</b><span>Your old body drops. When things are calm, it briefly distracts those nearby and makes your new body less conspicuous.</span></li>
+            <li><b>Frenzy</b><span>Your old body attacks those around it and draws attention. Your new body can get hurt too.</span></li>
+            <li><b>Rupture</b><span>After a short delay, your old body explodes and damages its surroundings. The body you jumped into takes no damage from that blast.</span></li>
+          </ul>
           </div>
         </div>
       </section>
@@ -158,7 +141,8 @@
         </div>
       </div>
 
-      <section class="mezar" data-sahne="mezar" id="story" aria-labelledby="story-heading">
+      <section class="mezar" id="story" aria-labelledby="story-heading">
+        <div class="arka" aria-hidden="true"><div class="arka-ic"><video muted loop playsinline preload="none" poster="../gorsel/kabuk.jpg" src="../gorsel/kabuk.mp4"></video></div></div>
         <h2 id="story-heading">What remains of a person</h2>
         <div class="hikaye">
           <p class="hikaye-acilis">In Karya, taking another body is the easy part. Being seen doing it is what ends you.</p>
@@ -281,6 +265,6 @@
       <div><p></p><button type="button" data-yon="-1" aria-label="Previous frame">←</button><button type="button" data-yon="1" aria-label="Next frame">→</button><button type="button" data-kapat>Close</button></div>
     </dialog>
 
-    <script type="module" src="../sahne/sayfa.js?v=20261222b"></script>
+    <script type="module" src="../sayfa.js?v=20261222c"></script>
   </body>
 </html>

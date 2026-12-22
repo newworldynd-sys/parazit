@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="gorsel/apple-touch-icon.png">
     <meta property="og:title" content="Parazit: Ölü Kabuklar">
     <meta property="og:description" content="Öldüğünde bitmez. Başkasında devam eder.">
-    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-tr.jpg">
+    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-tr.jpg?v=20261222c">
     <meta property="og:url" content="https://yenidunyaworks.com/">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -20,14 +20,12 @@
     <link rel="alternate" hreflang="tr" href="https://yenidunyaworks.com/">
     <link rel="alternate" hreflang="en" href="https://yenidunyaworks.com/en/">
     <link rel="alternate" hreflang="x-default" href="https://yenidunyaworks.com/en/">
-    <link rel="stylesheet" href="style.css?v=20261222b">
+    <link rel="stylesheet" href="style.css?v=20261222c">
     <link rel="preload" href="yazi/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="modulepreload" href="sahne/sahne.js?v=20261222b">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
   </head>
   <body class="ana-sayfa">
-    <canvas id="sahne" aria-hidden="true"></canvas>
 
     <header class="site-header">
       <div class="header-ic">
@@ -42,7 +40,6 @@
           <a href="#oyunici">Oyun içi</a>
           <a href="gelistirme.html">Geliştirme</a>
           <a href="#iletisim">İletişim</a>
-          <button type="button" id="ses" aria-pressed="false" data-ac="Sesi aç" data-kapa="Sesi kapat">Sesi aç</button>
           <a class="dil" href="en/" hreflang="en" lang="en">EN</a>
         </nav>
       </div>
@@ -50,16 +47,9 @@
 
     <main>
 
-      <!-- CANLI SAHNE: data-sahne taşıyan bölümler saydamdır, arkadaki tuvali gösterir (sahne/sahne.js) -->
-      <section class="hero" id="ana" data-sahne="ana" aria-labelledby="oyun-adi">
-        <img class="hero-yedek" src="gorsel/hero.jpg" alt="Parazit: Ölü Kabuklar — karanlık bir tesis koridorunda çöken bir bedenden mor bir ışık akımı yükseliyor" width="2200" height="710" loading="lazy">
-        <div id="etiketler" role="group" aria-label="Sıçranabilecek bedenler">
-          <button type="button" data-beden="hemsire"><b>Hemşire</b><span>Girebildiği oda senin olur</span></button>
-          <button type="button" data-beden="teknisyen"><b>Teknisyen</b><span>Yetkisi senin olur</span></button>
-          <button type="button" data-beden="zirhli"><b>Zırhlı nöbetçi</b><span>Silahı senin olur</span></button>
-          <button type="button" data-beden="isci"><b>Hat işçisi</b><span>Kimse dönüp bakmaz</span></button>
-          <button type="button" data-beden="porselen"><b>Porselen</b><span>Saf makine</span></button>
-        </div>
+      <!-- ARKA PLAN VİDEOLARI: tools/site_video_kur.py fragmandan keser; oynatma sayfa.js -->
+      <section class="hero" id="ana" aria-labelledby="oyun-adi">
+        <div class="arka" aria-hidden="true"><video muted loop playsinline preload="none" poster="gorsel/acilis.jpg" data-yatay="gorsel/acilis" data-dik="gorsel/acilis-dik"></video></div>
         <div class="hero-alt">
           <p class="oyun-ad">Parazit: Ölü Kabuklar</p>
           <h1 id="oyun-adi" class="hero-cizgi">
@@ -72,20 +62,11 @@
             <a class="buton-ikincil" href="#video">Oynanışı izle · 3:19</a>
           </div>
           <p class="demo-bilgi">Windows 10/11 · yaklaşık 9 GB indirme · en az GTX 1050 Ti (4 GB) ve 16 GB RAM</p>
-          <div class="sahne-durum">
-            <p id="sahne-satir" aria-live="polite" data-ilk="Bir bedene dokun ve içine sıçra." data-kabuk="Geride bıraktığın kabuk: #" data-son="Sıçrayacak beden kalmadı." data-ret="Porselen saf makine. İçinde sıçrayabileceğin bir bilinç yok.">Bir bedene dokun ve içine sıçra.</p>
-            <button type="button" id="sahne-yeniden" hidden>Baştan başla</button>
-          </div>
+          <button type="button" id="arka-dugme" data-dur="Videoyu durdur" data-oynat="Videoyu oynat" hidden>Videoyu durdur</button>
         </div>
       </section>
 
       <div class="dolu">
-        <figure class="dongu">
-          <video id="dongu" muted loop playsinline preload="none" poster="gorsel/oynanis-dongu.jpg" width="1280" height="720" aria-label="Oyun içi görüntü: hemşireden görevliye, görevliden zırhlı nöbetçiye sıçrayış">
-            <source src="gorsel/oynanis-dongu.mp4" type="video/mp4">
-          </video>
-          <figcaption><b>Oyunun kendisi.</b> Sessiz kesit, geliştirme sürümünden. Tamamı aşağıdaki videoda.</figcaption>
-        </figure>
       <section class="bolum video-bolum" id="video" aria-labelledby="video-baslik">
         <h2 id="video-baslik">Oynanış Tanıtımı</h2>
         <p class="video-altbilgi"><b>Yapım aşamasında</b> — görüntüler geliştirme sürecinden alındı.</p>
@@ -110,7 +91,8 @@
       </section>
       </div>
 
-      <section class="nasil" id="nasil" data-sahne="nasil" aria-labelledby="nasil-baslik">
+      <section class="nasil" id="nasil" aria-labelledby="nasil-baslik">
+        <div class="arka" aria-hidden="true"><div class="arka-ic"><video muted loop playsinline preload="none" poster="gorsel/kural-sicra.jpg" src="gorsel/kural-sicra.mp4" data-adim-video class="acik"></video><video muted loop playsinline preload="none" poster="gorsel/kural-oku.jpg" src="gorsel/kural-oku.mp4" data-adim-video></video><video muted loop playsinline preload="none" poster="gorsel/kural-harca.jpg" src="gorsel/kural-harca.mp4" data-adim-video></video></div></div>
         <div class="sahne-ic">
           <div class="nasil-giris">
             <h2 id="nasil-baslik">Üç kural</h2>
@@ -131,16 +113,17 @@
         </div>
       </section>
 
-      <section class="emir" id="kabukemri" data-sahne="emir" aria-labelledby="kabukemri-baslik">
+      <section class="emir" id="kabukemri" aria-labelledby="kabukemri-baslik">
+        <div class="arka" aria-hidden="true"><div class="arka-ic"><video muted loop playsinline preload="none" poster="gorsel/emir.jpg" src="gorsel/emir.mp4"></video></div></div>
         <div class="sahne-ic">
           <div class="emir-metin">
             <h2 id="kabukemri-baslik">Geride bıraktığın beden son bir emir alır</h2>
         <p>Sıçramadan hemen önce, terk edeceğin kabuğa ne yapacağını seçersin. Bu seçim, sıçrayıştan sonra çevrendekilerin nasıl tepki vereceğini değiştirir.</p>
-          <div id="emirler" role="group" aria-label="Son emir">
-            <button type="button" data-emir="cok"><b>Çök</b><span>Eski beden yere yığılır. Ortalık sakinken yakındakilerin dikkati kısa süre dağılır ve yeni bedenin daha az göze batar.</span></button>
-            <button type="button" data-emir="cildir"><b>Çıldır</b><span>Eski beden çevresine saldırıp dikkat çeker. Yeni bedenin de zarar görebilir.</span></button>
-            <button type="button" data-emir="yaril"><b>Yarıl</b><span>Eski beden kısa bir gecikmeden sonra patlar ve çevresine zarar verir. Sıçradığın beden bu patlamadan hasar almaz.</span></button>
-          </div>
+          <ul id="emirler">
+            <li><b>Çök</b><span>Eski beden yere yığılır. Ortalık sakinken yakındakilerin dikkati kısa süre dağılır ve yeni bedenin daha az göze batar.</span></li>
+            <li><b>Çıldır</b><span>Eski beden çevresine saldırıp dikkat çeker. Yeni bedenin de zarar görebilir.</span></li>
+            <li><b>Yarıl</b><span>Eski beden kısa bir gecikmeden sonra patlar ve çevresine zarar verir. Sıçradığın beden bu patlamadan hasar almaz.</span></li>
+          </ul>
           </div>
         </div>
       </section>
@@ -154,7 +137,8 @@
         </div>
       </div>
 
-      <section class="mezar" data-sahne="mezar" id="hikaye" aria-labelledby="hikaye-baslik">
+      <section class="mezar" id="hikaye" aria-labelledby="hikaye-baslik">
+        <div class="arka" aria-hidden="true"><div class="arka-ic"><video muted loop playsinline preload="none" poster="gorsel/kabuk.jpg" src="gorsel/kabuk.mp4"></video></div></div>
         <h2 id="hikaye-baslik">Bir insandan geriye ne kalır</h2>
         <div class="hikaye">
           <p class="hikaye-acilis">Karya'da işin kolay kısmı başka bir bedene geçmektir. Asıl mesele bunu yaparken görülmemektir.</p>
@@ -278,6 +262,6 @@
       <div><p></p><button type="button" data-yon="-1" aria-label="Önceki kare">←</button><button type="button" data-yon="1" aria-label="Sonraki kare">→</button><button type="button" data-kapat>Kapat</button></div>
     </dialog>
 
-    <script type="module" src="sahne/sayfa.js?v=20261222b"></script>
+    <script type="module" src="sayfa.js?v=20261222c"></script>
   </body>
 </html>
