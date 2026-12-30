@@ -136,7 +136,7 @@ h1, h2 { text-wrap: balance; line-height: 1; }
 
 /* ---------- stüdyo ---------- */
 .studyo { background: #030303; padding: var(--bosluk) var(--kenar) 0; }
-.studyo > img { width: min(52rem, 100%); margin-inline: auto; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); }
+.studyo > img { width: min(60rem, 100%); margin-inline: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .studyo .iki { margin-top: clamp(2rem, 5vw, 4rem); align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .studyo h2 { font: 650 clamp(1.8rem, 3.6vw, 3rem)/1.08 "Archivo", Arial, sans-serif; font-stretch: 108%; letter-spacing: -.02em; color: #fff; margin-bottom: 1.1rem; }
 .studyo p { max-width: 34rem; color: #cbc7c0; }
