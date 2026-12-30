@@ -3,265 +3,188 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Parazit: Ölü Kabuklar</title>
-    <meta name="description" content="Parazit: Ölü Kabuklar — beden ele geçirme üzerine kurulu üçüncü şahıs gizlilik oyunu. Unreal Engine 5.8.">
-    <meta name="theme-color" content="#07090A">
-    <link rel="icon" href="gorsel/favicon-32.png" sizes="32x32">
-    <link rel="apple-touch-icon" href="gorsel/apple-touch-icon.png">
-    <meta property="og:title" content="Parazit: Ölü Kabuklar">
-    <meta property="og:description" content="Öldüğünde bitmez. Başkasında devam eder.">
-    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-tr.jpg?v=20261222e">
-    <meta property="og:url" content="https://yenidunyaworks.com/">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+    <title>YenidunyaWorks: bağımsız oyun stüdyosu</title>
+    <meta name="description" content="Türkiye’de bağımsız bir oyun stüdyosu. Parazit Steam’de, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası ve Saniye Hırsızı yakında Google Play’de.">
+    <meta name="theme-color" content="#050506">
+    <link rel="icon" href="gorsel/studyo-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="gorsel/studyo-180.png">
     <link rel="canonical" href="https://yenidunyaworks.com/">
     <link rel="alternate" hreflang="tr" href="https://yenidunyaworks.com/">
     <link rel="alternate" hreflang="en" href="https://yenidunyaworks.com/en/">
     <link rel="alternate" hreflang="x-default" href="https://yenidunyaworks.com/en/">
-    <link rel="stylesheet" href="style.css?v=20261222e">
+    <meta property="og:title" content="YenidunyaWorks">
+    <meta property="og:description" content="Altı oyun yolda: Parazit, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası ve Saniye Hırsızı.">
+    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-studyo.jpg?v=20261230a">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://yenidunyaworks.com/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="yazi/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="studyo.css?v=20261230a">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
   </head>
-  <body class="ana-sayfa">
-
-    <header class="site-header">
-      <div class="header-ic">
-        <a class="marka" href="#ana" aria-label="Parazit: Ölü Kabuklar">
-          <img src="gorsel/amblem.png" alt="" width="34" height="34">
-          <span>Parazit</span>
-        </a>
-        <nav aria-label="Sayfa bölümleri">
-          <a href="#video">Oynanış</a>
-          <a href="#oyun">Oyun</a>
-          <a href="#hikaye">Hikâye</a>
-          <a href="#oyunici">Oyun içi</a>
-          <a href="gelistirme.html">Geliştirme</a>
-          <a href="#iletisim">İletişim</a>
-          <a class="dil" href="en/" hreflang="en" lang="en">EN</a>
-        </nav>
-      </div>
+  <body data-parazit="parazit/">
+    <header class="ust">
+      <a class="ad-yazi" href="./">YenidunyaWorks</a>
+      <nav aria-label="Sayfa bölümleri">
+        <a href="parazit/">Parazit</a>
+        <a class="genis-ekran" href="#tepsi">Telefon oyunları</a>
+        <a href="#studyo">Stüdyo</a>
+        <a href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
+      </nav>
     </header>
 
     <main>
+      <!-- AÇILIŞ: altı pano. Parazit açık başlar; fare üstüne gelince ya da dokununca pano genişler (studyo.js). -->
+      <ul class="panolar" aria-label="Oyunlarımız">
+        <li class="acik" style="--dip:#07090a;--odak:50%;--odak-dik:14%"><a href="#parazit"><img src="gorsel/oyunlar/panel-parazit.webp" alt="" width="1024" height="1230"><span class="kisa" aria-hidden="true">Parazit</span><span class="uzun"><img src="gorsel/oyunlar/parazit-logo-tr.webp" alt="Parazit: Ölü Kabuklar" width="900" height="449"><span>Öldüğünde bitmez. Başkasında devam eder.</span><em>Steam’de yakında</em></span></a></li>
+        <li style="--dip:#45150f;--odak:42%;--odak-dik:42%"><a href="#tepsi"><img src="gorsel/oyunlar/panel-tepsi.webp" alt="" width="720" height="1130"><span class="kisa" aria-hidden="true">Tepsi</span><span class="uzun"><img src="gorsel/oyunlar/tepsi-logo.webp" alt="Tepsi" width="840" height="380"><span>Tepsi sallanıyor. Çayı dökmeden yetiştir.</span><em>Yakında Google Play’de</em></span></a></li>
+        <li style="--dip:#03120d;--odak:50%;--odak-dik:32%"><a href="#sicra"><img src="gorsel/oyunlar/panel-sicra.webp" alt="" width="1080" height="1050"><span class="kisa" aria-hidden="true">Sıçra</span><span class="uzun"><b style='font-family:"Archivo",Impact,sans-serif;font-stretch:62%;font-weight:900;color:#4dff97'>Sıçra</b><span>Her beden bir kaçış yolu.</span><em>Yakında Google Play’de</em></span></a></li>
+        <li style="--dip:#0d1822;--odak:50%;--odak-dik:46%"><a href="#saatcinin-evi"><img src="gorsel/oyunlar/panel-saatci.webp" alt="" width="1100" height="1100"><span class="kisa" aria-hidden="true">Saatçinin Evi</span><span class="uzun"><b style='font-family:"Vollkorn",Georgia,serif'>Saatçinin Evi</b><span>Evdeki her bulmaca aslında bir kilit.</span><em>Yakında Google Play’de</em></span></a></li>
+        <li style="--dip:#14172b;--odak:53%;--odak-dik:62%"><a href="#golge-ustasi"><img src="gorsel/oyunlar/panel-golge.webp" alt="" width="1386" height="896"><span class="kisa" aria-hidden="true">Gölge Ustası</span><span class="uzun"><b style='font-family:"Bellota",sans-serif'>Gölge Ustası</b><span>Lambayı kaydır, gölgenin üstünde yürü.</span><em>Yakında Google Play’de</em></span></a></li>
+        <li style="--dip:#311746;--odak:36%;--odak-dik:34%"><a href="#saniye-hirsizi"><img src="gorsel/oyunlar/panel-saniye.webp" alt="" width="1024" height="1180"><span class="kisa" aria-hidden="true">Saniye Hırsızı</span><span class="uzun"><b style='font-family:"Baloo",sans-serif;font-weight:800'>Saniye Hırsızı</b><span>Vakti bol olandan çal, yetişemeyene ver.</span><em>Yakında Google Play’de</em></span></a></li>
+      </ul>
 
-      <!-- ARKA PLAN VİDEOLARI: tools/site_video_kur.py fragmandan keser; oynatma sayfa.js -->
-      <section class="hero" id="ana" aria-labelledby="oyun-adi">
-        <div class="arka" aria-hidden="true"><video muted loop playsinline preload="none" poster="gorsel/acilis.jpg?v=2" data-yatay="gorsel/acilis" data-dik="gorsel/acilis-dik"></video></div>
-        <div class="hero-alt">
-          <p class="oyun-ad">Parazit: Ölü Kabuklar</p>
-          <h1 id="oyun-adi" class="hero-cizgi">
-            Öldüğünde bitmez.<br><span class="vurgu">Başkasında devam eder.</span>
-          </h1>
-          <p class="kunye">Üçüncü şahıs gizlilik · Unreal Engine 5.8 · Türkçe &amp; İngilizce · Yapım aşamasında</p>
-          <!-- ANA BUTON — bugün itch.io ücretsiz erken demo (28.11); Steam açılınca href + metin değişir (README §Ana buton) -->
-          <div class="cta-satir">
-            <a class="buton-ana" href="https://newworldynd.itch.io/parazit-dead-shells" target="_blank" rel="noopener">Ücretsiz demoyu oyna · itch.io</a>
-            <a class="buton-ikincil" href="#video">Oynanışı izle · 3:19</a>
+      <section class="giris">
+        <h1>Her oyun yeni bir dünya.</h1>
+        <p>YenidunyaWorks, Türkiye’de bağımsız bir oyun stüdyosu. Şu an altı oyun geliştiriyoruz: Parazit bilgisayara, öteki beşi telefona geliyor.</p>
+      </section>
+
+      <section class="oyun parazit" id="parazit">
+        <div class="sahne" aria-hidden="true"><video muted loop playsinline preload="none" poster="gorsel/kural-sicra.jpg?v=3" src="gorsel/kural-sicra.mp4?v=3"></video></div>
+        <div class="anlat">
+          <h2><img src="gorsel/oyunlar/parazit-logo-tr.webp" alt="Parazit: Ölü Kabuklar" width="900" height="449" loading="lazy"></h2>
+          <p class="tur">Üçüncü şahıs gizlilik oyunu</p>
+          <p>Bedensiz bir bilinçsin. Hayatta kalmak için seni arayanların içine sıçrıyorsun. Her beden başka bir kapıyı açar, bıraktığın beden de arkanda delil olarak kalır.</p>
+          <!-- Steam sayfası açılınca bu etiket mağaza bağlantısına çevrilir. -->
+          <p class="yakinda">Steam’de yakında</p>
+          <p class="dugmeler"><a class="dolu" href="parazit/">Parazit sayfasına git</a><a href="https://newworldynd.itch.io/parazit-dead-shells" target="_blank" rel="noopener">Ücretsiz erken demo, itch.io</a></p>
+          <p class="not">Windows. Türkçe ve İngilizce. Yapım aşamasında.</p>
+        </div>
+        <div class="serit">
+          <figure><img src="gorsel/oyun-1.jpg" alt="Kayalık bir yarıkta tahta iskele, uzakta Karya’nın dikey ışıkları" width="1600" height="900" loading="lazy"><figcaption>Karya’nın eşiğinde</figcaption></figure>
+          <figure><img src="gorsel/oyun-2.jpg" alt="Aydınlık beyaz laboratuvar koridorunda yürüyen bir çalışan" width="1600" height="900" loading="lazy"><figcaption>Meridyen</figcaption></figure>
+          <figure><img src="gorsel/oyun-6.jpg" alt="Beyaz, dört bacaklı bir robotun karşısında yeşil giysili bir asker" width="1600" height="900" loading="lazy"><figcaption>Porselen</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="oyun tepsi" id="tepsi">
+        <div class="iki">
+          <div class="anlat">
+            <h2><img src="gorsel/oyunlar/tepsi-logo.webp" alt="Tepsi" width="840" height="380" loading="lazy"></h2>
+            <p class="tur">Dengede kalma ve koşu oyunu</p>
+            <p>Bir çaycı çırağısın. Yokuşlu sokaklarda üç şeritte koşarken elindeki askılı tepsi gerçek bir sarkaç gibi sallanıyor. Engelden kaçmak yetmiyor, bardakların da sağlam varması gerekiyor.</p>
+            <p>Telefonu eğip tepsiyi dengele. Rakibin Cemil’e geçilme.</p>
+            <p class="yakinda">Yakında Google Play’de</p>
           </div>
-          <p class="demo-bilgi">Windows 10/11 · yaklaşık 9 GB indirme · en az GTX 1050 Ti (4 GB) ve 16 GB RAM</p>
-          <button type="button" id="arka-dugme" data-dur="Videoyu durdur" data-oynat="Videoyu oynat" hidden>Videoyu durdur</button>
+          <div class="telefonlar"><img src="gorsel/oyunlar/tepsi-ekran-1.webp" alt="Çaycı, elinde dört bardaklı tepsiyle dükkânların önünden koşuyor" width="358" height="576" loading="lazy"><img src="gorsel/oyunlar/tepsi-ekran-2.webp" alt="Çaycı merdivenlerin arasından geçiyor, bir esnaf ona sesleniyor" width="358" height="576" loading="lazy"><img src="gorsel/oyunlar/tepsi-ekran-3.webp" alt="Akşam ışığında tuğla yolda yokuş yukarı koşan çaycı" width="358" height="576" loading="lazy"></div>
+        </div>
+        <div class="serit sehirler">
+          <figure><img src="gorsel/oyunlar/tepsi-istanbul.webp" alt="İstanbul hikâye karesi" width="560" height="786" loading="lazy"><figcaption>İstanbul</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/tepsi-roma.webp" alt="Roma hikâye karesi" width="560" height="786" loading="lazy"><figcaption>Roma</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/tepsi-kyoto.webp" alt="Kyoto hikâye karesi" width="560" height="786" loading="lazy"><figcaption>Kyoto</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/tepsi-hongkong.webp" alt="Hong Kong hikâye karesi" width="560" height="786" loading="lazy"><figcaption>Hong Kong</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/tepsi-marakes.webp" alt="Marakeş hikâye karesi" width="560" height="786" loading="lazy"><figcaption>Marakeş</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/tepsi-misir.webp" alt="Mısır hikâye karesi" width="560" height="786" loading="lazy"><figcaption>Mısır</figcaption></figure>
         </div>
       </section>
 
-      <div class="dolu">
-      <section class="bolum video-bolum" id="video" aria-labelledby="video-baslik">
-        <h2 id="video-baslik">Oynanış Tanıtımı</h2>
-        <p class="video-altbilgi"><b>Yapım aşamasında</b> — görüntüler geliştirme sürecinden alındı.</p>
-        <button type="button" class="video-kutu" data-baslik="Parazit: Ölü Kabuklar — oynanış tanıtımı">
-          <img src="gorsel/video-poster.jpg?v=20261011b" alt="Bir sağlık odasında yere çöken kadından arkasında çömelen adama sıçrayan mor akım" width="1280" height="720" loading="lazy">
-          <span class="video-oynat">
-            <span class="daire" aria-hidden="true"></span>
-            <span class="etiket">Tanıtımı izle</span>
-            <span class="sure">3 dk 19 sn · sesli · pre-alpha</span>
-          </span>
-        </button>
-      </section>
-
-      <section class="bolum" id="oyun" aria-labelledby="oyun-baslik">
-        <h2 id="oyun-baslik">Beden bir araç, kimlik bir anahtar</h2>
-        <div>
-          <article>
-            <p>Parazit, beden ele geçirme üzerine kurulu üçüncü şahıs bir gizlilik oyunu. Bedensiz bir bilinç, çatışmanın ortasında canlı bedenlere sıçrayarak hayatta kalır. Sıçradığın her beden sana kendi kimliğini, erişim yetkisini, silahını ve işlevini devreder — ama bunlarla birlikte kendi sınırlarını da.</p>
-            <p>Oyunun özü yalnızca beden değiştirmek değil, <strong>hangi bedenin ne işe yaradığını okuyup onu geçici bir kaynak olarak kullanmak.</strong></p>
-          </article>
-        </div>
-      </section>
-      </div>
-
-      <section class="nasil" id="nasil" aria-labelledby="nasil-baslik">
-        <div class="arka" aria-hidden="true"><div class="arka-ic"><video muted loop playsinline preload="none" poster="gorsel/kural-sicra.jpg?v=3" src="gorsel/kural-sicra.mp4?v=3" data-adim-video class="acik"></video><video muted loop playsinline preload="none" poster="gorsel/kural-oku.jpg" src="gorsel/kural-oku.mp4" data-adim-video></video><video muted loop playsinline preload="none" poster="gorsel/kural-harca.jpg" src="gorsel/kural-harca.mp4" data-adim-video></video></div></div>
-        <div class="sahne-ic">
-          <div class="nasil-giris">
-            <h2 id="nasil-baslik">Üç kural</h2>
-            <p class="kural-giris">Sessizce ilerle. Doğru bedene geç. Sonra ardında bıraktıklarınla yaşamayı öğren.</p>
-          </div>
-          <article class="adim" data-adim="0">
-            <h3>Sıçra</h3>
-            <p>Menzil içindeki bir bedene geç. Bıraktığın kabuk yere yığılır ve arkanda delil olarak kalır — kimin nerede düştüğü, seni arayanlar için bir iz.</p>
-          </article>
-          <article class="adim" data-adim="1">
-            <h3>Oku</h3>
-            <p>Her beden farklı bir kapıyı açar. Teknisyenin yetkisi, nöbetçinin silahı, hemşirenin girebildiği oda. Yanlış bedenle yanlış yerde olmak fark edilmek demektir.</p>
-          </article>
-          <article class="adim" data-adim="2">
-            <h3>Harca</h3>
-            <p>Kabuklar tükenir. İçinde kaldığın beden yıpranır, tanınırsın, aranırsın. Ne zaman bırakacağını bilmek, hangi bedene geçeceğini bilmek kadar önemlidir.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="emir" id="kabukemri" aria-labelledby="kabukemri-baslik">
-        <div class="arka" aria-hidden="true"><div class="arka-ic"><video muted loop playsinline preload="none" poster="gorsel/emir.jpg" src="gorsel/emir.mp4"></video></div></div>
-        <div class="sahne-ic">
-          <div class="emir-metin">
-            <h2 id="kabukemri-baslik">Geride bıraktığın beden son bir emir alır</h2>
-        <p>Sıçramadan hemen önce, terk edeceğin kabuğa ne yapacağını seçersin. Bu seçim, sıçrayıştan sonra çevrendekilerin nasıl tepki vereceğini değiştirir.</p>
-          <ul id="emirler">
-            <li><b>Çök</b><span>Eski beden yere yığılır. Ortalık sakinken yakındakilerin dikkati kısa süre dağılır ve yeni bedenin daha az göze batar.</span></li>
-            <li><b>Çıldır</b><span>Eski beden çevresine saldırıp dikkat çeker. Yeni bedenin de zarar görebilir.</span></li>
-            <li><b>Yarıl</b><span>Eski beden kısa bir gecikmeden sonra patlar ve çevresine zarar verir. Sıçradığın beden bu patlamadan hasar almaz.</span></li>
-          </ul>
+      <section class="oyun sicra" id="sicra">
+        <div class="iki">
+          <img src="gorsel/oyunlar/sicra-ana-tr.webp" alt="Sıçra afişi: gaz maskesinin camlarında iki yeşil numune. Bedenimi çaldılar, ben de onlarınkini çalacağım." width="760" height="950" loading="lazy">
+          <div class="yan">
+            <div class="anlat">
+              <h2>Sıçra</h2>
+              <p class="tur">Beden değiştirmeli aksiyon</p>
+            <p>Gece kuryesisin. Son paketini bir laboratuvara bıraktın, kavanozda uyandın. Bedenini geri almak için başkalarınınkine sıçrıyorsun, ama girdiğin her beden birkaç saniyede çürüyor.</p>
+            <p>Laboratuvardan gece trenine, maskeli balodan fırtınadaki gemiye kadar kaç.</p>
+              <p class="yakinda">Yakında Google Play’de</p>
+            </div>
+            <div class="serit"><img src="gorsel/oyunlar/sicra-balo-tr.webp" alt="Sıçra afişi: maskeli baloda yeşil bir gölge. Kimse seni tanımıyor, öyle kalsın." width="760" height="950" loading="lazy"><img src="gorsel/oyunlar/sicra-tren-tr.webp" alt="Sıçra afişi: kopan vagondan ötekine sıçrayan yeşil numune. Bileti olmayan, vagonuyla birlikte iner." width="760" height="950" loading="lazy"></div>
           </div>
         </div>
       </section>
 
-      <div class="dolu">
-        <div class="bolum">
-        <video class="radyal-video" controls muted loop playsinline preload="none" poster="gorsel/radial-tr-poster.jpg" width="1280" height="720" aria-label="Geliştirme kaydı: Kabuk Emri menüsünde seçenekler arasında geçiş">
-          <source src="gorsel/radial-tr.mp4" type="video/mp4">
-        </video>
-        <p class="video-altbilgi"><b>Oyun içi kayıt</b> — geliştirme sürecinden, kurgusuz görüntü.</p>
-        </div>
-      </div>
-
-      <section class="mezar" id="hikaye" aria-labelledby="hikaye-baslik">
-        <div class="arka" aria-hidden="true"><div class="arka-ic"><video muted loop playsinline preload="none" poster="gorsel/kabuk.jpg?v=3" src="gorsel/kabuk.mp4?v=3"></video></div></div>
-        <h2 id="hikaye-baslik">Bir insandan geriye ne kalır</h2>
-        <div class="hikaye">
-          <p class="hikaye-acilis">Karya'da işin kolay kısmı başka bir bedene geçmektir. Asıl mesele bunu yaparken görülmemektir.</p>
-          <p>Başarısız bir bilinç aktarımı deneyi <b>Konu 07</b>'yi öldürür. Zihni hayatta kalır.</p>
-          <p>Artık yalnızca <b>Misafir</b> olarak bilinen bu bilinç <b>Karya</b>'ya kaçar — zenginlerin ölümden sonra da var olmayı satın almaya çalıştığı, yoksulların ise bedenlerini kiraya vererek ayakta kalmaya çalıştığı, yakın gelecekte bir şehre.</p>
-          <p>Her geçiş arkasında iki sorun bırakır. Misafir'in terk ettiği kabuk olduğu yere yığılır ve orada delil olarak kalır. İçine girerken görüldüğü bir bedene ise bir daha kimse tam olarak güvenmez — içindeki insanı sevmiş olanlar da dâhil.</p>
-          <p>Onu yaratan şirket peşindedir. Kayıp kardeşini arayan bir kadının rehberliğinde ilerleyen Misafir, geri almaya çalıştığı hayatın belki de hiçbir zaman tümüyle kendisine ait olmadığını düşündüren izlere rastlar. O hayata yaklaştıkça hafızanın, kimliğin ve bedenin sandığı kadar birbirine bağlı olup olmadığından şüphe etmeye başlar.</p>
-          <p>Ve Karya'nın bir yerinde, başka bir bilinç kalıcı bir bedene ihtiyaç duymadan yaşamayı çoktan öğrenmiştir.</p>
-          <p class="hikaye-kapanis">Parazit aslında beden değiştirmeyi anlatmaz. Asıl sorusu şudur: Beden, yüz, hatta anılar bir insanın kim olduğunu artık kanıtlayamıyorsa, o insandan geriye ne kalır?</p>
-        </div>
-      </section>
-
-      <div class="dolu">
-      <section class="bolum" id="oyunici" aria-labelledby="oyunici-baslik">
-        <h2 id="oyunici-baslik">Oyundan kareler</h2>
-        <p>Kareler oyunun fotoğraf modunda çekildi, sonradan hiçbir düzenleme yapılmadı. Geliştirme sürdüğü için görüntüler değişebilir.</p>
-        <div class="oyun-izgara">
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-1.jpg" alt="Kayalık bir yarıkta tahta iskele; uzakta Karya'nın dikey ışıkları, önde iki kişi" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Karya'nın eşiğinde.</b> Kaçakçı iskelesinden şehrin ışıkları ilk kez görünüyor.</figcaption>
-          </figure>
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-2.jpg" alt="Aydınlık beyaz laboratuvar koridorunda yürüyen bir çalışan, ileride personel" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Meridyen.</b> Aydınlık, sessiz, steril. Buradan geçen her beden bir kapı.</figcaption>
-          </figure>
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-3.jpg" alt="Endüstriyel bir konveyör hattının üzerinde, büyük bir yük sandığının arkasında yürüyen adam" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Ağır işi makineler yapar.</b> Fire veren insanlardır.</figcaption>
-          </figure>
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-4.jpg" alt="Turuncu ışıklı eski bir tesis salonunda, konveyör hattına yukarıdan bakan bir teknisyen" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Her bedenin bir yetkisi var.</b> Teknisyen, sıradan bir işçinin giremediği yerlere girebilir.</figcaption>
-          </figure>
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-5.jpg" alt="Barikatlar ve sandıklarla dolu geniş bir hangar, silahlı nöbetçiler" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Kalabalık odanın çok çıkışı olur.</b> Her nöbetçi, bir sonraki kabuğun olabilir.</figcaption>
-          </figure>
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-6.jpg" alt="Beyaz, dört bacaklı kıskaçlı bir robotun karşısında yeşil zırhlı asker" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Porselen.</b> Saf makine; içinde sıçrayabileceğin bir bilinç yok. Onu ancak çevre durdurabilir.</figcaption>
-          </figure>
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-7.jpg" alt="Kırmızı ve mavi kirişli yüksek bir hangar, tavana uzanan turuncu bir lazer ışını" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Lazer hangarı.</b> Yukarıda dev bir kesim hattı, aşağıda nöbetçiler.</figcaption>
-          </figure>
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-8.jpg" alt="Gece, ormanın ortasındaki kazı sahası ve vinç, yukarıdan geniş bakış" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Gece vardiyası.</b> Ormanın ortasında bir kazı sahası. Devriyeler her patikayı, her yüzü tanır.</figcaption>
-          </figure>
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-9.jpg" alt="Ahşap destekli dar bir maden tünelinde baretli bir işçi" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Maden.</b> Baret, yelek, toz. Bu kabuktayken kimse sana dönüp bir daha bakmaz.</figcaption>
-          </figure>
-          <figure class="oyun-kare">
-            <button type="button" title="Büyüt"><img src="gorsel/oyun-10.jpg" alt="Sisli bir yamaçta sıra sıra beyaz taşlar, önde bir adam" loading="lazy" width="1600" height="900"></button>
-            <figcaption><b>Yamaç mezarlığı.</b> Karya'da kimse ölmez; yalnızca ortadan kaybolur.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="bolum" id="durum" aria-labelledby="durum-baslik">
-        <h2 id="durum-baslik">Geliştirme durumu</h2>
-        <dl class="durum-izgara">
-          <div class="durum-kutu">
-            <dt>Motor</dt>
-            <dd>Unreal Engine 5.8<small>Aktif geliştirme</small></dd>
+      <section class="oyun saatci" id="saatcinin-evi">
+        <div class="iki">
+          <div class="anlat">
+            <h2>Saatçinin Evi</h2>
+            <p class="tur">Hikâyeli bulmaca oyunu</p>
+            <p>Eski ustanın evindesin. Sana bir defter bırakmış: evdeki her düzenek, bodrumdaki büyük bir makinenin parçası.</p>
+            <p>Dişlileri, kitapları, camları, melodileri ve suyu yerine koydukça ustanın neyi sakladığını öğreniyorsun. İnternet gerekmiyor.</p>
+            <p class="yakinda">Yakında Google Play’de</p>
+            <img src="gorsel/oyunlar/saatci-usta.webp" alt="" width="864" height="1152" loading="lazy" class="usta">
           </div>
-          <div class="durum-kutu">
-            <dt>Erken demo</dt>
-            <dd>Ücretsiz Windows demosu<small><a href="https://newworldynd.itch.io/parazit-dead-shells">itch.io</a>’da yayında<br>Yaklaşık 9 GB indirme · en az GTX 1050 Ti (4 GB), 16 GB RAM</small></dd>
+          <div class="ev">
+            <figure class="genis"><img src="gorsel/oyunlar/saatci-sera.webp" alt="Suluboya oda: Sera" width="1200" height="675" loading="lazy"><figcaption>Sera</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/saatci-ayna.webp" alt="Suluboya oda: Ayna Salonu" width="1200" height="675" loading="lazy"><figcaption>Ayna Salonu</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/saatci-muzik.webp" alt="Suluboya oda: Müzik Odası" width="1200" height="675" loading="lazy"><figcaption>Müzik Odası</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/saatci-kutuphane.webp" alt="Suluboya oda: Kütüphane" width="1200" height="675" loading="lazy"><figcaption>Kütüphane</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/saatci-atolye.webp" alt="Suluboya oda: Atölye" width="1200" height="675" loading="lazy"><figcaption>Atölye</figcaption></figure>
+          <figure class="genis"><img src="gorsel/oyunlar/saatci-bodrum.webp" alt="Suluboya oda: Bodrum" width="1600" height="506" loading="lazy"><figcaption>Bodrum</figcaption></figure>
           </div>
-          <div class="durum-kutu">
-            <dt>Dil</dt>
-            <dd>Türkçe &amp; İngilizce<small>İki dilde seslendirme</small></dd>
-          </div>
-          <div class="durum-kutu">
-            <dt>Geliştirici</dt>
-            <dd>Bağımsız yapım<small>Yaratan ve geliştiren: Ö. YENİDÜNYA</small></dd>
-          </div>
-        </dl>
-        <p class="not">Oyunun nasıl geliştirildiğini, hangi araçlarla doğrulandığını ve bugüne kadar neler üretildiğini merak ediyorsanız <a href="gelistirme.html">geliştirme sayfasına</a> göz atabilirsiniz.</p>
-      </section>
-
-      <section class="bolum" id="perde" aria-labelledby="perde-baslik">
-        <h2 id="perde-baslik">Beyazperde uyarlaması</h2>
-        <p><b>Parazit: Ölü Kabuklar</b>, geliştirilmekte olan özgün bir bilimkurgu oyun markasıdır. Dünyası, karakterleri ve merkezindeki beden aktarımı fikri, sinema ve dizi uyarlaması da göz önünde tutularak kuruldu.</p>
-        <p>Temsil, yapım ve uyarlama görüşmeleri için kısa bir uyarlama özeti, hikâye dosyası ve ek proje bilgileri paylaşılabilir.</p>
-        <p class="not">Sinema / televizyon / temsil: <a href="mailto:contact@yenidunyaworks.com">contact@yenidunyaworks.com</a></p>
-      </section>
-
-      <section class="bolum" id="haber" aria-labelledby="haber-baslik">
-        <h2 id="haber-baslik">Yeni sürüm çıkınca haberin olsun</h2>
-        <p>itch.io’da takip edersen yeni sürümler sana bildirim olarak gelir. Duyurular X hesabımızda da paylaşılır.</p>
-        <div class="cta-satir">
-          <a class="buton-ana" href="https://newworldynd.itch.io/parazit-dead-shells" target="_blank" rel="noopener">itch.io’da takip et</a>
-          <a class="buton-ikincil" href="https://x.com/parazitgame" target="_blank" rel="noopener">X’te takip et</a>
         </div>
       </section>
 
-      <section class="bolum" id="iletisim" aria-labelledby="iletisim-baslik">
-        <h2 id="iletisim-baslik">Ulaşmak için yazın</h2>
-        <p>Basın, yayıncılık ve iş birliği talepleri için doğrudan e-posta gönderebilirsiniz.</p>
-        <div class="iletisim-satir">
-          <span class="studyo">YenidunyaWorks</span>
-          <a href="mailto:contact@yenidunyaworks.com">contact@yenidunyaworks.com</a>
-          <a href="https://x.com/parazitgame" rel="me noopener">X / @parazitgame</a>
-          <a href="https://newworldynd.itch.io/parazit-dead-shells" rel="noopener">itch.io</a>
+      <section class="oyun golge" id="golge-ustasi">
+        <img src="gorsel/oyunlar/golge-tente.webp" alt="Fener ışığında, tentenin gölgesinden oluşan köprünün üstünde yürüyen fener ustası" width="1536" height="896" loading="lazy" class="genis-resim">
+        <div class="ic">
+          <div>
+            <h2>Gölge Ustası</h2>
+            <p class="yakinda">Yakında Google Play’de</p>
+          </div>
+          <div class="anlat">
+            <p class="tur">Işık ve gölge bulmacası</p>
+            <p>Sabah kepenk kalkınca fener ustasının gölgesi yerde kalıyor. Usta geceden dönmemiş. O gölge sensin.</p>
+            <p>Lambayı kaydır, düşen gölgelerden köprü kur ve çatılarda ustanın izini sür. Tek bir mührün var: ışık gitse de bir gölgeyi yerinde tutar.</p>
+          </div>
+        </div>
+        <div class="serit">
+          <figure><img src="gorsel/oyunlar/golge-kule.webp" alt="Saat Kulesi" width="1000" height="583" loading="lazy"><figcaption>Saat Kulesi</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/golge-hamam.webp" alt="Hamam Kubbesi" width="1000" height="583" loading="lazy"><figcaption>Hamam Kubbesi</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/golge-degirmen.webp" alt="Rüzgâr Değirmeni" width="1000" height="583" loading="lazy"><figcaption>Rüzgâr Değirmeni</figcaption></figure>
         </div>
       </section>
-      </div>
 
+      <section class="oyun saniye" id="saniye-hirsizi">
+        <div class="iki">
+          <div class="anlat">
+            <h2>Saniye Hırsızı</h2>
+            <p class="tur">Zaman bulmacası</p>
+            <p>Sahne kendi kendine akıyor. Vakti bol olandan bir saniye çalarsın, o donar. Yetişemeyene verirsin, o fırlar. Hiçbir saniye kaybolmaz, yalnızca el değiştirir.</p>
+            <p>Kediyi karşıya geçir, bahçıvanı arılardan kurtar, müze bekçisini tam zamanında durdur. Otuz kısa bölüm.</p>
+            <p class="yakinda">Yakında Google Play’de</p>
+          </div>
+          <img src="gorsel/oyunlar/saniye-tik.webp" alt="Tık: altın cep saati kafalı, mor pelerinli küçük hırsız" width="900" height="900" loading="lazy" class="tik">
+        </div>
+        <div class="serit">
+          <figure><img src="gorsel/oyunlar/saniye-ekran-1.webp" alt="Oyundan kare: Sabah Sokağı" width="560" height="847" loading="lazy"><figcaption>Sabah Sokağı</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/saniye-ekran-2.webp" alt="Oyundan kare: Bahçe ve Çatılar" width="560" height="847" loading="lazy"><figcaption>Bahçe ve Çatılar</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/saniye-ekran-3.webp" alt="Oyundan kare: Gece Müzesi" width="560" height="847" loading="lazy"><figcaption>Gece Müzesi</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/saniye-ekran-4.webp" alt="Oyundan kare: Saat Kulesi" width="560" height="847" loading="lazy"><figcaption>Saat Kulesi</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="studyo" id="studyo">
+        <img src="gorsel/oyunlar/studyo.webp" alt="YenidunyaWorks" width="1260" height="700" loading="lazy">
+        <div class="iki">
+          <div>
+            <h2>Bize yaz</h2>
+            <p>Basın, yayıncılık, iş birliği ya da yalnızca bir oyuncu olarak merhaba demek için.</p>
+            <p style="margin-top:1.2rem"><a class="posta" href="mailto:contact@yenidunyaworks.com">contact@yenidunyaworks.com</a></p>
+          </div>
+          <div>
+            <h2>Parazit’i takip et</h2>
+            <p>Yeni sürüm ve demo duyuruları bu hesaplarda.</p>
+            <p class="takip"><a href="https://x.com/parazit_game" rel="me noopener">X</a><a href="https://www.youtube.com/@parazit_game" rel="me noopener">YouTube</a><a href="https://www.instagram.com/deadshellsgame/" rel="me noopener">Instagram</a><a href="https://bsky.app/profile/parazitgame.bsky.social" rel="me noopener">Bluesky</a><a href="https://newworldynd.itch.io/parazit-dead-shells" rel="noopener">itch.io</a><a href="en/press.html" hreflang="en">Parazit basın kiti (İngilizce)</a></p>
+          </div>
+        </div>
+        <footer><span>© 2026 YenidunyaWorks</span><span>Google Play, Google LLC’nin; Steam, Valve Corporation’ın ticari markasıdır.</span></footer>
+      </section>
     </main>
 
-    <footer>
-      <span>© 2026 YenidunyaWorks</span>
-      <span>Parazit: Ölü Kabuklar · Parazit: Dead Shells</span>
-    </footer>
-
-    <dialog id="buyuk">
-      <img src="gorsel/oyun-1.jpg" alt="" width="1600" height="900" loading="lazy">
-      <div><p></p><button type="button" data-yon="-1" aria-label="Önceki kare">←</button><button type="button" data-yon="1" aria-label="Sonraki kare">→</button><button type="button" data-kapat>Kapat</button></div>
-    </dialog>
-
-    <script type="module" src="sayfa.js?v=20261222e"></script>
+    <script type="module" src="studyo.js?v=20261230a"></script>
   </body>
 </html>
