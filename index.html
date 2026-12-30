@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>YenidunyaWorks: bağımsız oyun stüdyosu</title>
-    <meta name="description" content="Türkiye’de bağımsız bir oyun stüdyosu. Parazit Steam’de, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası ve Saniye Hırsızı yakında Google Play’de.">
+    <meta name="description" content="Türkiye’de bağımsız bir oyun stüdyosu. Parazit Steam’de, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası ve Saniye Hırsızı yakında Google Play’de. Tahsildar ve Mühür Android için geliştiriliyor.">
     <meta name="theme-color" content="#050506">
     <link rel="icon" href="gorsel/studyo-32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="gorsel/studyo-180.png">
@@ -13,15 +13,15 @@
     <link rel="alternate" hreflang="en" href="https://yenidunyaworks.com/en/">
     <link rel="alternate" hreflang="x-default" href="https://yenidunyaworks.com/en/">
     <meta property="og:title" content="YenidunyaWorks">
-    <meta property="og:description" content="Altı oyun yolda: Parazit, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası ve Saniye Hırsızı.">
-    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-studyo.jpg?v=20261230c">
+    <meta property="og:description" content="Sekiz oyun yolda: Parazit, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası, Saniye Hırsızı, Tahsildar ve Mühür.">
+    <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-studyo.jpg?v=20261231a">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://yenidunyaworks.com/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="yazi/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="studyo.css?v=20261230c">
+    <link rel="stylesheet" href="studyo.css?v=20261231a">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
   </head>
@@ -37,7 +37,7 @@
     </header>
 
     <main>
-      <!-- AÇILIŞ: altı pano. Parazit açık başlar; fare üstüne gelince ya da dokununca pano genişler (studyo.js). -->
+      <!-- AÇILIŞ: sekiz pano. Parazit açık başlar; fare üstüne gelince ya da dokununca pano genişler (studyo.js). -->
       <ul class="panolar" aria-label="Oyunlarımız">
         <li class="acik" style="--dip:#07090a;--odak:50%;--odak-dik:14%"><a href="#parazit"><img src="gorsel/oyunlar/panel-parazit.webp" alt="" width="1024" height="1230"><span class="kisa" aria-hidden="true">Parazit</span><span class="uzun"><img src="gorsel/oyunlar/parazit-logo-tr.webp" alt="Parazit: Ölü Kabuklar" width="900" height="449"><span>Öldüğünde bitmez. Başkasında devam eder.</span><em>Yakında Steam’de</em></span></a></li>
         <li style="--dip:#45150f;--odak:42%;--odak-dik:42%"><a href="#tepsi"><img src="gorsel/oyunlar/panel-tepsi.webp" alt="" width="720" height="1130"><span class="kisa" aria-hidden="true">Tepsi</span><span class="uzun"><img src="gorsel/oyunlar/tepsi-logo.webp" alt="Tepsi" width="840" height="380"><span>Tepsi sallanıyor. Çayı dökmeden yetiştir.</span><em>Yakında Google Play’de</em></span></a></li>
@@ -45,11 +45,13 @@
         <li style="--dip:#0d1822;--odak:50%;--odak-dik:46%"><a href="#saatcinin-evi"><img src="gorsel/oyunlar/panel-saatci.webp" alt="" width="1100" height="1100"><span class="kisa" aria-hidden="true">Saatçinin Evi</span><span class="uzun"><b style='font-family:"Vollkorn",Georgia,serif'>Saatçinin Evi</b><span>Evdeki her bulmaca aslında bir kilit.</span><em>Yakında Google Play’de</em></span></a></li>
         <li style="--dip:#14172b;--odak:53%;--odak-dik:62%"><a href="#golge-ustasi"><img src="gorsel/oyunlar/panel-golge.webp" alt="" width="1386" height="896"><span class="kisa" aria-hidden="true">Gölge Ustası</span><span class="uzun"><b style='font-family:"Bellota",sans-serif'>Gölge Ustası</b><span>Lambayı kaydır, gölgenin üstünde yürü.</span><em>Yakında Google Play’de</em></span></a></li>
         <li style="--dip:#311746;--odak:36%;--odak-dik:34%"><a href="#saniye-hirsizi"><img src="gorsel/oyunlar/panel-saniye.webp" alt="" width="1024" height="1180"><span class="kisa" aria-hidden="true">Saniye Hırsızı</span><span class="uzun"><b style='font-family:"Baloo",sans-serif;font-weight:800'>Saniye Hırsızı</b><span>Vakti bol olandan çal, yetişemeyene ver.</span><em>Yakında Google Play’de</em></span></a></li>
+        <li style="--dip:#160a24;--odak:62%;--odak-dik:12%"><a href="#tahsildar"><img src="gorsel/oyunlar/panel-tahsildar.webp" alt="" width="700" height="800"><span class="kisa" aria-hidden="true">Tahsildar</span><span class="uzun"><b style='font-family:"Archivo",Impact,sans-serif;font-stretch:125%;font-weight:900;color:#ff3d9a'>Tahsildar</b><span>Parayı topla, kime gideceğine sen karar ver.</span><em>Android için geliştiriliyor</em></span></a></li>
+        <li style="--dip:#160b07;--odak:50%;--odak-dik:32%"><a href="#muhur"><img src="gorsel/oyunlar/panel-muhur.webp" alt="" width="1020" height="1194"><span class="kisa" aria-hidden="true">Mühür</span><span class="uzun"><b style='font-family:"Cinzel",Georgia,serif'>Mühür</b><span>Taşları kır, Tekir’e yol aç.</span><em>Android için geliştiriliyor</em></span></a></li>
       </ul>
 
       <section class="giris">
         <h1>Her oyun yeni bir dünya.</h1>
-        <p>YenidunyaWorks, Türkiye’de bağımsız bir oyun stüdyosu. Şu an altı oyun geliştiriyoruz: Parazit bilgisayara, öteki beşi telefona geliyor.</p>
+        <p>YenidunyaWorks, Türkiye’de bağımsız bir oyun stüdyosu. Şu an sekiz oyun geliştiriyoruz: Parazit bilgisayara, öteki yedisi telefona geliyor.</p>
       </section>
 
       <section class="oyun parazit" id="parazit">
@@ -167,6 +169,50 @@
         </div>
       </section>
 
+      <section class="oyun tahsildar" id="tahsildar">
+        <img src="gorsel/oyunlar/tahsildar-balat.webp" alt="Balat’ta gece: cumbalı evler, Haliç ve geçen bir vapur" width="1600" height="430" loading="lazy" class="genis-resim">
+        <div class="ic">
+          <div>
+            <h2>Tahsildar</h2>
+            <p class="yakinda">Android için geliştiriliyor</p>
+          </div>
+          <div class="anlat">
+            <p class="tur">1986 İstanbul’unda bir dövüş oyunu</p>
+            <p>Balat’ta çoğu kişi aynı adama borçludur. Yusuf’un babası yedi yıl önce vapura binip gitti, geride tefeci Nihat’a 700 mark borç kaldı. Yusuf bu borcu Nihat adına para toplayarak ödüyor.</p>
+            <p>Oda oda dövüş, sonra topladığın paranın kime gideceğine karar ver. Mahalle kararını unutmaz: bir kahve kapanır ya da bir dost yanında dövüşmeye başlar.</p>
+            <p class="not">Kişiler ve olaylar kurmacadır.</p>
+          </div>
+        </div>
+        <div class="serit ekranlar">
+          <figure><img src="gorsel/oyunlar/tahsildar-ekran-1.webp" alt="Oyundan kare: Yusuf ile Tarık gazino sahnesinde karateciyle dövüşüyor" width="1280" height="720" loading="lazy"><figcaption>Gazinoda kavga</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/tahsildar-ekran-2.webp" alt="Oyundan kare: “Bu gece hangi iş?” ekranında dört iş kartı" width="1280" height="720" loading="lazy"><figcaption>Geceyi sen seçersin</figcaption></figure>
+        </div>
+        <div class="serit cizimler">
+          <figure><img src="gorsel/oyunlar/tahsildar-kahve.webp" alt="Hikâye çizimi: Yusuf ile kahveci Hasan masada para zarfının başında" width="1000" height="440" loading="lazy"><figcaption>Kahvehane</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/tahsildar-atolye.webp" alt="Hikâye çizimi: Yusuf dikiş atölyesinde işçilerin karşısında" width="1000" height="440" loading="lazy"><figcaption>Tekstil atölyesi</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/tahsildar-hamam.webp" alt="Hikâye çizimi: Yusuf sisli hamamda yaşlı bir adamla konuşuyor" width="1000" height="440" loading="lazy"><figcaption>Hamam</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="oyun muhur" id="muhur">
+        <div class="iki">
+          <img src="gorsel/oyunlar/muhur-kuyu.webp" alt="Tekir bir elinde kazmasıyla kuyunun ipinden aşağı iniyor" width="900" height="1250" loading="lazy" class="kuyu">
+          <div class="anlat">
+            <h2>Mühür</h2>
+            <p class="tur">Hikâyeli taş eşleştirme bulmacası</p>
+            <p>Nuri Usta kasabanın su nöbetçisi. Her gece kuyuya iner. Bir sabah ipin ucunda yalnız kandili gelir. Kasabalı kuyuyu kapatmadan, yara izli yaşlı kedisi Tekir ardından iner.</p>
+            <p>Eşleştirdiğin taşlar kırılır, yerlerine yenisi düşmez. Açılan boşluktan kum akar, su yayılır, lav ilerler. Tekir’i kapıya sağ salim ulaştır.</p>
+            <p class="taslar" role="img" aria-label="Oyunun taşları: lale, su damlası, güneş ve ay"><img src="gorsel/oyunlar/muhur-tas-1.webp" alt="" width="192" height="192" loading="lazy"><img src="gorsel/oyunlar/muhur-tas-2.webp" alt="" width="192" height="192" loading="lazy"><img src="gorsel/oyunlar/muhur-tas-3.webp" alt="" width="192" height="192" loading="lazy"><img src="gorsel/oyunlar/muhur-tas-4.webp" alt="" width="192" height="192" loading="lazy"></p>
+            <p class="yakinda">Android için geliştiriliyor</p>
+          </div>
+        </div>
+        <div class="serit">
+          <figure><img src="gorsel/oyunlar/muhur-sehir.webp" alt="Hikâye çizimi: Tekir mühürlü taşlarla örülü dev duvarın önünde" width="700" height="907" loading="lazy"><figcaption>Yeraltı şehri</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/muhur-sarnic.webp" alt="Hikâye çizimi: Tekir kandiliyle sular altındaki sütunlara bakıyor" width="700" height="907" loading="lazy"><figcaption>Sarnıç</figcaption></figure>
+          <figure><img src="gorsel/oyunlar/muhur-ocak.webp" alt="Hikâye çizimi: Tekir ışıklı kalemle kırık bir taşı yeniden çiziyor" width="700" height="907" loading="lazy"><figcaption>Ateş Ocakları</figcaption></figure>
+        </div>
+      </section>
+
       <section class="studyo" id="studyo">
         <img src="gorsel/oyunlar/studyo-logo.webp" alt="YenidunyaWorks" width="1460" height="700" loading="lazy">
         <div class="iki">
@@ -181,10 +227,10 @@
             <p class="takip"><a href="https://x.com/parazit_game" rel="me noopener">X</a><a href="https://www.youtube.com/@parazit_game" rel="me noopener">YouTube</a><a href="https://www.instagram.com/deadshellsgame/" rel="me noopener">Instagram</a><a href="https://bsky.app/profile/parazitgame.bsky.social" rel="me noopener">Bluesky</a><a href="https://www.tiktok.com/@parazitgame" rel="me noopener">TikTok</a><a href="https://www.reddit.com/user/Parazit_game" rel="me noopener">Reddit</a><a href="https://newworldynd.itch.io/parazit-dead-shells" rel="noopener">itch.io</a><a href="en/press.html" hreflang="en">Parazit basın kiti (İngilizce)</a></p>
           </div>
         </div>
-        <footer><span>© 2026 YenidunyaWorks</span><span>Google Play, Google LLC’nin; Steam, Valve Corporation’ın ticari markasıdır.</span></footer>
+        <footer><span>© 2026 YenidunyaWorks</span><span>Google Play ve Android, Google LLC’nin; Steam, Valve Corporation’ın ticari markasıdır.</span></footer>
       </section>
     </main>
 
-    <script type="module" src="studyo.js?v=20261230c"></script>
+    <script type="module" src="studyo.js?v=20261231a"></script>
   </body>
 </html>

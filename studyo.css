@@ -9,6 +9,8 @@
 @font-face { font-family: "Baloo"; src: url("yazi/baloo-2.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
 @font-face { font-family: "Baloo"; src: url("yazi/baloo-2-ext.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0100-0130, U+0132-02BA; }
 
+@font-face { font-family: "Cinzel"; src: url("yazi/cinzel.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
 @view-transition { navigation: auto; }
 
 :root { color-scheme: dark; --cubuk: 4rem; --kenar: clamp(1.25rem, 5vw, 5.5rem); --bosluk: clamp(4.5rem, 10vw, 9rem); }
@@ -29,7 +31,7 @@ h1, h2 { text-wrap: balance; line-height: 1; }
 .ust nav a { flex: none; text-decoration: none; color: #c9c5be; padding-block: .6rem; white-space: nowrap; }
 .ust nav a:hover { color: #fff; }
 
-/* ---------- açılış: altı pano ---------- */
+/* ---------- açılış: sekiz pano ---------- */
 .panolar { display: flex; gap: 4px; height: calc(100vh - var(--cubuk)); height: calc(100svh - var(--cubuk)); min-height: 34rem; max-height: 68rem; }
 .panolar li { flex: 1 1 0; position: relative; overflow: hidden; transition: flex-grow .65s cubic-bezier(.22, .8, .24, 1); }
 .panolar li.acik { flex-grow: 5.4; }
@@ -134,6 +136,29 @@ h1, h2 { text-wrap: balance; line-height: 1; }
 .saniye .serit { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(3rem, 6vw, 5rem); }
 .saniye .serit img { border-radius: clamp(12px, 1.6vw, 22px); }
 
+/* ---------- Tahsildar ---------- */
+.tahsildar { --zemin: #160a24; --murekkep: #f6e9f2; padding: 0 0 var(--bosluk); }
+.tahsildar .genis-resim { width: 100%; aspect-ratio: 1600 / 430; object-fit: cover; -webkit-mask: linear-gradient(#000 50%, transparent 97%); mask: linear-gradient(#000 50%, transparent 97%); }
+.tahsildar .ic { padding-inline: var(--kenar); position: relative; margin-top: clamp(.25rem, 1vw, 1rem); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); }
+.tahsildar h2 { font-family: "Archivo", Impact, sans-serif; font-weight: 900; font-stretch: 125%; font-size: clamp(2.7rem, 7.2vw, 6.8rem); letter-spacing: -.035em; color: #ff3d9a; text-shadow: .03em .03em 0 #160a24, .055em .055em 0 #19c3d8; margin: 0; }
+.tahsildar .yakinda { background: #ffb13d; }
+.tahsildar .serit { padding-inline: var(--kenar); }
+.tahsildar .ekranlar { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(3rem, 6vw, 5rem); }
+.tahsildar .ekranlar img { border-radius: 10px; }
+.tahsildar .cizimler { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.tahsildar .cizimler img { border-radius: 6px; }
+
+/* ---------- Mühür ---------- */
+.muhur { --zemin: #160b07; --murekkep: #f3dfb4; }
+.muhur .iki { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.muhur .kuyu { width: 100%; -webkit-mask: radial-gradient(75% 68% at 50% 46%, #000 55%, transparent); mask: radial-gradient(75% 68% at 50% 46%, #000 55%, transparent); }
+.muhur h2 { font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: clamp(3.4rem, 8.5vw, 7.6rem); color: #f0a94a; }
+.muhur .yakinda { background: #f0a94a; }
+.muhur .taslar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: 1.8rem; max-width: 22rem; }
+.muhur .taslar img { width: 100%; }
+.muhur .serit { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(3rem, 6vw, 5rem); }
+.muhur .serit img { border-radius: 6px; }
+
 /* ---------- stüdyo ---------- */
 .studyo { background: #030303; padding: var(--bosluk) var(--kenar) 0; }
 .studyo > img { width: min(60rem, 100%); margin-inline: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
@@ -148,19 +173,20 @@ footer { margin-top: var(--bosluk); padding: 1.6rem 0 2.4rem; border-top: 1px so
 
 /* ---------- tablet ve telefon ---------- */
 @media (max-width: 62rem) {
-  .iki, .sicra .iki, .saatci .iki, .saniye .iki, .studyo .iki, .giris, .golge .ic { grid-template-columns: minmax(0, 1fr); }
+  .iki, .sicra .iki, .saatci .iki, .saniye .iki, .muhur .iki, .studyo .iki, .giris, .golge .ic, .tahsildar .ic { grid-template-columns: minmax(0, 1fr); }
   .sehirler, .saniye .serit { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--kenar) * -1); padding-inline: var(--kenar); scroll-padding-inline: var(--kenar); scrollbar-width: none; }
   .sehirler figure, .saniye .serit figure { flex: 0 0 min(15rem, 62vw); scroll-snap-align: start; }
   .saatci .usta { display: none; }
   .saniye .tik { justify-self: start; width: min(18rem, 70vw); order: -1; }
   .golge .ic { margin-top: -1rem; }
   .sicra .iki > img { height: auto; }
+  .muhur .kuyu { max-width: 34rem; }
 }
 @media (max-width: 47.5rem) {
   :root { --cubuk: 3.5rem; }
   .ust nav .genis-ekran { display: none; }
   .ad-yazi { font-size: 1.1rem; }
-  .panolar { flex-direction: column; gap: 3px; min-height: 36rem; }
+  .panolar { flex-direction: column; gap: 3px; min-height: 42rem; }
   .panolar img { object-position: 50% var(--odak-dik, 30%); }
   .panolar li:not(.acik) a::after { inset: 0; background: linear-gradient(90deg, var(--dip), transparent 75%); opacity: .75; }
   .kisa { writing-mode: horizontal-tb; transform: translateY(50%); left: 1.25rem; bottom: 50%; font-size: 1.25rem; }
@@ -176,6 +202,10 @@ footer { margin-top: var(--bosluk); padding: 1.6rem 0 2.4rem; border-top: 1px so
   .golge .genis-resim { aspect-ratio: 4 / 3.4; object-position: 44% 50%; }
   .golge .serit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .golge .serit figure:first-child { grid-column: span 2; }
+  .tahsildar .genis-resim { aspect-ratio: 4 / 2.4; object-position: 62% 50%; }
+  .tahsildar .ekranlar, .tahsildar .cizimler { grid-template-columns: minmax(0, 1fr); }
+  .muhur .serit { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--kenar) * -1); padding-inline: var(--kenar); scroll-padding-inline: var(--kenar); scrollbar-width: none; }
+  .muhur .serit figure { flex: 0 0 min(15rem, 62vw); scroll-snap-align: start; }
   .telefonlar { margin-top: 1rem; }
   .ev figcaption { font-size: .85rem; padding-inline: .5rem; }
 }
