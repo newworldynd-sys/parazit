@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Tahsildar</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://yenidunyaworks.com/oyna/tahsildar/"><link rel="icon" href="../ikon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#1a0b26;overflow:hidden;touch-action:none}
+canvas{display:block;outline:0}
+#bekle{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;background:#1a0b26;color:#f7ecf4;font:600 18px system-ui,sans-serif;text-align:center;padding:24px}
+#bekle b{font:700 40px/1.1 Georgia,serif}
+#yol{width:220px;height:10px;border-radius:5px;background:color-mix(in srgb,#f7ecf4 25%,transparent)}#dol{height:100%;width:0;border-radius:5px;background:#ff4f9a}
+</style></head><body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="bekle"><b>Tahsildar</b><div id="yol"><div id="dol"></div></div><span id="yazi">Oyun yükleniyor</span></div>
+<script>
+{
+// Godot tarayıcıda döngüyü bitince yeniden başlatarak yapar: boşluk olur, müzik katmanları kayar. 5 sn'den uzun sesler kendisi dönsün.
+const basla=AudioBufferSourceNode.prototype.start;
+AudioBufferSourceNode.prototype.start=function(...a){if(this.buffer&&this.buffer.duration>5)this.loop=true;return basla.apply(this,a)};
+// Web motorunda kenar yumuşatma yok: seyrek pikselli ekranda iki kat büyük çizilir, tarayıcı küçültür.
+if(devicePixelRatio<2)Object.defineProperty(window,'devicePixelRatio',{value:2});
+// Sekme gizlenince müzik susar.
+const Ses=window.AudioContext||window.webkitAudioContext,sesler=[];
+window.AudioContext=window.webkitAudioContext=class extends Ses{constructor(...a){super(...a);sesler.push(this)}};
+document.addEventListener('visibilitychange',()=>sesler.forEach(s=>document.hidden?s.suspend():s.resume()));
+}
+</script>
+<script src="../../../oyna/tart-bakalim/oyun/index.js"></script>
+<script>
+{
+const ayar={"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "../../../oyna/tart-bakalim/oyun/index", "experimentalVK": false, "fileSizes": {"index.pck?v=abadbf0a": 17087672, "../../../oyna/tart-bakalim/oyun/index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "mainPack": "index.pck?v=abadbf0a"};
+const yaz=document.getElementById('yazi'),hata=e=>{yaz.textContent='Açılamadı: '+(e.message||e)};
+const eksik=Engine.getMissingFeatures({threads:false});
+if(eksik.length)hata(eksik.join(', '));
+else new Engine(ayar).startGame({onProgress:(a,t)=>{if(t)document.getElementById('dol').style.width=Math.min(100,a/t*100)+'%'}})
+  .then(()=>document.getElementById('bekle').remove(),hata);
+}
+</script></body></html>
