@@ -26,20 +26,20 @@ document.addEventListener('visibilitychange',()=>sesler.forEach(s=>document.hidd
 }
 </script>
 <script src="isit.js?v=c48d1af1"></script>
-<script src="indir.js?v=c7527990"></script>
+<script src="indir.js?v=e3f90638"></script>
 <script src="../../../oyna/tart-bakalim/oyun/index.js"></script>
 <script>
 {
-const ayar={"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "../../../oyna/tart-bakalim/oyun/index", "experimentalVK": false, "fileSizes": {"index.pck?v=1de96e13": 32255464, "../../../oyna/tart-bakalim/oyun/index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "mainPack": "index.pck?v=1de96e13"};
+const ayar={"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "../../../oyna/tart-bakalim/oyun/index", "experimentalVK": false, "fileSizes": {"index.pck?v=ff0d7e1e": 14941336, "../../../oyna/tart-bakalim/oyun/index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "mainPack": "index.pck?v=ff0d7e1e"};
 const yaz=document.getElementById('yazi'),hata=e=>{yaz.textContent='Açılamadı: '+(e.message||e)};
 const eksik=Engine.getMissingFeatures({threads:false});
 if(eksik.length)hata(eksik.join(', '));
 else ((o)=>{const T0=performance.now(),sn=t=>Math.round((t-T0)/1000);let ind=[0,1],der=[0,0],T1=0,T2=0;
   const goster=()=>{yaz.textContent=!T1?`İndiriliyor: %${Math.round(ind[0]/ind[1]*100)}`:!T2&&der[1]?`Hazırlanıyor: ${der[0]} / ${der[1]}`:'Açılıyor'},ilk=o.onProgress;
-  const PB=ayar.fileSizes[ayar.mainPack],MB=ayar.fileSizes[ayar.executable+'.wasm'];let inp=0,inm=0;   // motor gzip'li iner: agirligi dortte bir
-  const say=()=>{if(T1)return;ind=[inp+inm/4,PB+MB/4];ilk(...ind);goster()};o.onProgress=a=>{inm=Math.min(MB,a);say()};window.ISDUR=(b,n)=>{der=[b,n];goster()};
-  const E=new Engine({...ayar,...o}),p=ayar.mainPack,L={normal:"isi-normal.json?v=cae3fd38",hafif:"isi-hafif.json?v=5626183a"}[/Android|iPhone|iPad/.test(navigator.userAgent)?'hafif':'normal'];
-  return Promise.all([Promise.all([E.init(ayar.executable),INDIR(p,ayar.fileSizes[p],b=>{inp=b;say()}).then(b=>E.preloadFile(b,p))]).then(()=>{T1=performance.now();goster()}),fetch(L).then(r=>r.json()).then(D=>ISIT(document.getElementById('canvas'),D)).catch(()=>{}).then(()=>{T2=performance.now();goster()})]).then(()=>new Promise(r=>setTimeout(r,50))).then(()=>E.start({args:['--main-pack',p]})).then(async()=>{
+  const PL={"y": "p/", "h": "ff0d7e1e0c", "n": 15, "b": 14941336},ML={"y": "../../../oyna/tart-bakalim/oyun/p/", "h": "831bf96efd", "n": 10, "b": 10074695};let inp=0,inm=0;INMOTOR(ML,b=>{inm=b;say()});
+  const say=()=>{if(T1)return;ind=[inp+inm,PL.b+ML.b];ilk(...ind);goster()};o.onProgress=()=>{};window.ISDUR=(b,n)=>{der=[b,n];goster()};
+  const E=new Engine({...ayar,...o}),p=ayar.mainPack,L={normal:"isi-normal.json?v=b0e3a928",hafif:"isi-hafif.json?v=aa449a08"}[/Android|iPhone|iPad/.test(navigator.userAgent)?'hafif':'normal'];
+  return Promise.all([Promise.all([E.init(ayar.executable),INDIR(PL,b=>{inp=b;say()}).then(b=>E.preloadFile(new Uint8Array(b),p))]).then(()=>{T1=performance.now();goster()}),fetch(L).then(r=>r.json()).then(D=>ISIT(document.getElementById('canvas'),D)).catch(()=>{}).then(()=>{T2=performance.now();goster()})]).then(()=>new Promise(r=>setTimeout(r,50))).then(()=>E.start({args:['--main-pack',p]})).then(async()=>{
    if(!/olcum/.test(location.search))return;document.getElementById('bekle').style.display='none';for(let i=0;i<30;i++)await new Promise(requestAnimationFrame);const d=document.createElement('div'),I=window.ISURE||[],Y=window.ISAY||{};   // ?olcum: sureler ekranda kalir, dokununca gider
    d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;padding:12px;background:#000c;color:#fff;font:16px system-ui;z-index:9';d.onclick=()=>d.remove();
    d.textContent=`indirme ${sn(T1)} sn · hazırlık ${sn(T2)} sn · toplam ${sn(performance.now())} sn · program ${I[1]}/${I[0]} · tutan ${Y.bulunan} tutmayan ${Y.yok} · ${window.ISGPU||''}`;document.body.append(d)})})({onProgress:(a,t)=>{const d=document.getElementById('dol');if(t&&d)d.style.width=Math.min(100,a/t*100)+'%'}})
