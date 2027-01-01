@@ -26,6 +26,8 @@ document.addEventListener('visibilitychange',()=>sesler.forEach(s=>document.hidd
 window.SIRALAMA='https://agir-soz.akip--loudflare.workers.dev';
 }
 </script>
+<!--indir--><script src="indir.js?v=e3f90638"></script>
+<script>INMOTOR({"y": "p/", "h": "831bf96efd", "n": 10, "b": 10074695},b=>{const d=document.getElementById('dol');window.INP=1;if(d)d.style.width=b/10074695*100+'%'})</script><!--/indir-->
 <script src="index.js"></script>
 <script>
 {
@@ -33,7 +35,7 @@ const ayar={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCross
 const yaz=document.getElementById('yazi'),hata=e=>{yaz.textContent='Açılamadı: '+(e.message||e)};
 const eksik=Engine.getMissingFeatures({threads:false});
 if(eksik.length)hata(eksik.join(', '));
-else new Engine(ayar).startGame({onProgress:(a,t)=>{const d=document.getElementById('dol');if(t&&d)d.style.width=Math.min(100,a/t*100)+'%'}})
+else new Engine(ayar).startGame({onProgress:(a,t)=>{const d=document.getElementById('dol');if(t&&d&&!window.INP)d.style.width=Math.min(100,a/t*100)+'%'}})
   .then(()=>document.getElementById('bekle').remove(),hata);
 }
 </script></body></html>

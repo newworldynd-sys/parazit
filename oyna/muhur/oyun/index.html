@@ -25,6 +25,7 @@ window.AudioContext=window.webkitAudioContext=class extends Ses{constructor(...a
 document.addEventListener('visibilitychange',()=>sesler.forEach(s=>document.hidden?s.suspend():s.resume()));
 }
 </script>
+<script src="../../../oyna/tart-bakalim/oyun/indir.js?v=e3f90638"></script>
 <script src="../../../oyna/tart-bakalim/oyun/index.js"></script>
 <script>
 {
@@ -32,7 +33,16 @@ const ayar={"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensur
 const yaz=document.getElementById('yazi'),hata=e=>{yaz.textContent='Açılamadı: '+(e.message||e)};
 const eksik=Engine.getMissingFeatures({threads:false});
 if(eksik.length)hata(eksik.join(', '));
-else new Engine(ayar).startGame({onProgress:(a,t)=>{const d=document.getElementById('dol');if(t&&d)d.style.width=Math.min(100,a/t*100)+'%'}})
+else ((o)=>{Object.defineProperty(document,'title',{get:()=>"Mühür",set(){}});   // motor basliga projenin ic adini yaziyordu
+  const T0=performance.now(),sn=t=>Math.round((t-T0)/1000);let ind=[0,1],der=[0,0],T1=0,T2=0;
+  const goster=()=>{yaz.textContent=!T1?`İndiriliyor: %${Math.round(ind[0]/ind[1]*100)}`:!T2&&der[1]?`Hazırlanıyor: ${der[0]} / ${der[1]}`:'Açılıyor'},ilk=o.onProgress;
+  const PL={"y": "p/", "h": "3e3982af13", "n": 6, "b": 5847412},ML={"y": "../../../oyna/tart-bakalim/oyun/p/", "h": "831bf96efd", "n": 10, "b": 10074695};let inp=0,inm=0;INMOTOR(ML,b=>{inm=b;say()});
+  const say=()=>{if(T1)return;ind=[inp+inm,PL.b+ML.b];ilk(...ind);goster()};o.onProgress=()=>{};window.ISDUR=(b,n)=>{der=[b,n];goster()};
+  const E=new Engine({...ayar,...o}),p=ayar.mainPack;
+  return Promise.all([Promise.all([E.init(ayar.executable),INDIR(PL,b=>{inp=b;say()}).then(b=>E.preloadFile(new Uint8Array(b),p))]).then(()=>{T1=performance.now();goster()}),Promise.resolve().then(()=>{T2=performance.now();goster()})]).then(()=>new Promise(r=>setTimeout(r,50))).then(()=>E.start({args:['--main-pack',p]})).then(async()=>{
+   if(!/olcum/.test(location.search))return;document.getElementById('bekle').style.display='none';for(let i=0;i<30;i++)await new Promise(requestAnimationFrame);const d=document.createElement('div'),I=window.ISURE||[],Y=window.ISAY||{};   // ?olcum: sureler ekranda kalir, dokununca gider
+   d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;padding:12px;background:#000c;color:#fff;font:16px system-ui;z-index:9';d.onclick=()=>d.remove();
+   d.textContent=`indirme ${sn(T1)} sn · hazırlık ${sn(T2)} sn · toplam ${sn(performance.now())} sn `+(I[0]?` · program ${I[1]}/${I[0]} · tutan ${Y.bulunan} tutmayan ${Y.yok} · ${window.ISGPU||''}`:'');document.body.append(d)})})({onProgress:(a,t)=>{const d=document.getElementById('dol');if(t&&d&&!window.INP)d.style.width=Math.min(100,a/t*100)+'%'}})
   .then(()=>document.getElementById('bekle').remove(),hata);
 }
 </script></body></html>
