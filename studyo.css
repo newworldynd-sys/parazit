@@ -83,6 +83,19 @@ h1, h2 { text-wrap: balance; line-height: 1; }
 .tart .yakinda:hover { background: #ffc24a; }
 .tart img { width: 100%; }
 
+/* ---------- kısa demolar ---------- */
+.demolar { padding: var(--bosluk) var(--kenar); }
+.demolar h2 { font: 700 clamp(2.2rem, 5vw, 4.2rem)/1 "Archivo", Arial, sans-serif; font-stretch: 112%; letter-spacing: -.03em; color: #fff; }
+.demolar > p { font-size: 1.2rem; color: #cbc7c0; margin-top: 1rem; }
+.demolar ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.demolar a { display: block; text-decoration: none; }
+.demolar img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 25%; border-radius: 8px; transition: filter .2s; }
+.demolar a:hover img { filter: brightness(1.15); }
+.demolar b { display: block; font-size: 1.35rem; color: #fff; margin-top: .9rem; }
+.demolar span { color: #cbc7c0; }
+.demo-bag { margin-top: 1rem; font-weight: 600; }
+.demo-bag a { text-underline-offset: .25em; }
+
 /* ---------- Parazit ---------- */
 .parazit { --zemin: #07090a; --murekkep: #eceee9; position: relative; isolation: isolate; padding-top: clamp(5rem, 14vw, 12rem); }
 .parazit .sahne { position: absolute; inset: 0 0 auto; height: min(56vw, 62rem); z-index: -1; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
@@ -193,6 +206,8 @@ footer { margin-top: var(--bosluk); padding: 1.6rem 0 2.4rem; border-top: 1px so
 }
 @media (max-width: 47.5rem) {
   .tart { grid-template-columns: minmax(0, 1fr); }
+  .demolar ul { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .demolar img { aspect-ratio: 16 / 9; }
   .tart .anlat { padding-bottom: 0; }
   :root { --cubuk: 3.5rem; }
   .ust nav .genis-ekran { display: none; }

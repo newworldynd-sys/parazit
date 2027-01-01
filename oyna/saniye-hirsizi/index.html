@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Saniye Hırsızı: tarayıcı demosu</title>
+    <meta name="description" content="Vakti bol olandan çal, yetişemeyene ver. Zaman bulmacası; ilk beş bölümü tarayıcıda oyna.">
+    <meta name="theme-color" content="#ffc933">
+    <link rel="icon" href="../../gorsel/studyo-32.png" sizes="32x32">
+    <link rel="canonical" href="https://yenidunyaworks.com/oyna/saniye-hirsizi/">
+    <meta property="og:title" content="Saniye Hırsızı: tarayıcı demosu">
+    <meta property="og:description" content="Vakti bol olandan çal, yetişemeyene ver. Zaman bulmacası; ilk beş bölümü tarayıcıda oyna.">
+    <meta property="og:image" content="https://yenidunyaworks.com/oyna/saniye-hirsizi/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://yenidunyaworks.com/oyna/saniye-hirsizi/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../../studyo.css?v=20270101b">
+    <link rel="stylesheet" href="../demo.css?v=20270101b">
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
+  </head>
+  <body class="dik" style='--zemin:#ffc933;--yazi:#311746;--dugme:#311746;--dyazi:#ffffff;--alt:#ffe08a;--bas:"Baloo", sans-serif;--bas2:"Baloo", sans-serif'>
+    <header class="ust">
+      <a class="ad-yazi" href="../../">YenidunyaWorks</a>
+      <nav aria-label="Site"><a href="../../#demolar">Öteki demolar</a></nav>
+    </header>
+    <main>
+      <section class="oyna">
+        <div class="soz">
+          <h1>Saniye Hırsızı</h1>
+          <p>Birinden bir saniye çal, o donar. Yetişemeyene ver, o fırlar.</p><p>Parmağını birinden ötekine sürükle, kediyi karşıya geçir.</p>
+          <p class="basla"><a class="dugme" id="basla" href="oyun/">Demoyu oyna</a></p>
+          <p class="bilgi">Demoda Sabah Sokağı’nın beş bölümü var. Ücretsiz, üyelik yok. İlk açılışta yaklaşık 2 MB iner.</p>
+          
+        </div>
+        <div class="cerceve" id="cerceve"><img src="kapak.webp" alt="Saniye Hırsızı oyunundan bir kare" width="720" height="1280"></div>
+      </section>
+      <section class="neler">
+        <h2 class="tam">Tam oyunda yirmi dört dünya var.</h2>
+        <ul><li><img src="../../gorsel/oyunlar/saniye-ekran-2.webp" alt="" loading="lazy"><h2>Bahçe ve Çatılar</h2></li><li><img src="../../gorsel/oyunlar/saniye-ekran-3.webp" alt="" loading="lazy"><h2>Gece Müzesi</h2></li><li><img src="../../gorsel/oyunlar/saniye-ekran-4.webp" alt="" loading="lazy"><h2>Saat Kulesi</h2></li></ul>
+        <p class="yakinda">Yakında Google Play’de</p>
+      </section>
+    </main>
+    <footer><span>© 2027 YenidunyaWorks</span><a href="mailto:contact@yenidunyaworks.com">contact@yenidunyaworks.com</a></footer>
+    <script>
+      // Geniş ekranda oyun sayfanın içinde açılır, telefonda kendi sayfasında tam ekran.
+      const dugme = document.getElementById('basla'), cerceve = document.getElementById('cerceve');
+      cerceve.addEventListener('click', () => dugme.click());
+      dugme.addEventListener('click', e => {
+        if (cerceve.querySelector('iframe') || e.ctrlKey || e.metaKey || !matchMedia('(min-width: 62rem) and (min-height: 34rem)').matches) return;
+        e.preventDefault();
+        const o = document.createElement('iframe');
+        o.src = 'oyun/'; o.title = "Saniye Hırsızı"; o.allow = 'autoplay; fullscreen';
+        o.onload = () => o.focus();
+        cerceve.replaceChildren(o);
+        dugme.textContent = 'Tam ekran aç';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Saatçinin Evi: tarayıcı demosu</title>
+    <meta name="description" content="Evdeki her bulmaca aslında bir kilit. Hikâyeli bulmaca oyunu; ilk beş bölümü tarayıcıda oyna.">
+    <meta name="theme-color" content="#131d27">
+    <link rel="icon" href="../../gorsel/studyo-32.png" sizes="32x32">
+    <link rel="canonical" href="https://yenidunyaworks.com/oyna/saatcinin-evi/">
+    <meta property="og:title" content="Saatçinin Evi: tarayıcı demosu">
+    <meta property="og:description" content="Evdeki her bulmaca aslında bir kilit. Hikâyeli bulmaca oyunu; ilk beş bölümü tarayıcıda oyna.">
+    <meta property="og:image" content="https://yenidunyaworks.com/oyna/saatcinin-evi/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://yenidunyaworks.com/oyna/saatcinin-evi/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../../studyo.css?v=20270101b">
+    <link rel="stylesheet" href="../demo.css?v=20270101b">
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
+  </head>
+  <body class="dik" style='--zemin:#131d27;--yazi:#efe0c1;--dugme:#e6b04e;--dyazi:#131d27;--alt:#0d151d;--bas:"Vollkorn", Georgia, serif;--bas2:"Vollkorn", Georgia, serif'>
+    <header class="ust">
+      <a class="ad-yazi" href="../../">YenidunyaWorks</a>
+      <nav aria-label="Site"><a href="../../#demolar">Öteki demolar</a></nav>
+    </header>
+    <main>
+      <section class="oyna">
+        <div class="soz">
+          <h1>Saatçinin Evi</h1>
+          <p>Eski ustanın evindesin. Sana bir defter ve durmuş düzenekler bırakmış.</p><p>Dişlileri yerine tak, hepsini döndür, ustanın neyi sakladığını öğren.</p>
+          <p class="basla"><a class="dugme" id="basla" href="oyun/">Demoyu oyna</a></p>
+          <p class="bilgi">Demoda Atölye’nin ilk beş bölümü var. Ücretsiz, üyelik yok. İlk açılışta yaklaşık 14 MB iner.</p>
+          
+        </div>
+        <div class="cerceve" id="cerceve"><img src="kapak.webp" alt="Saatçinin Evi oyunundan bir kare" width="720" height="1280"></div>
+      </section>
+      <section class="neler">
+        <h2 class="tam">Tam oyunda beş oda, bodrumdaki büyük makine ve hikâyenin sonu var.</h2>
+        <ul><li><img src="../../gorsel/oyunlar/saatci-kutuphane.webp" alt="" loading="lazy"><h2>Kütüphane</h2></li><li><img src="../../gorsel/oyunlar/saatci-ayna.webp" alt="" loading="lazy"><h2>Ayna Salonu</h2></li><li><img src="../../gorsel/oyunlar/saatci-sera.webp" alt="" loading="lazy"><h2>Sera</h2></li></ul>
+        <p class="yakinda">Yakında Google Play’de</p>
+      </section>
+    </main>
+    <footer><span>© 2027 YenidunyaWorks</span><a href="mailto:contact@yenidunyaworks.com">contact@yenidunyaworks.com</a></footer>
+    <script>
+      // Geniş ekranda oyun sayfanın içinde açılır, telefonda kendi sayfasında tam ekran.
+      const dugme = document.getElementById('basla'), cerceve = document.getElementById('cerceve');
+      cerceve.addEventListener('click', () => dugme.click());
+      dugme.addEventListener('click', e => {
+        if (cerceve.querySelector('iframe') || e.ctrlKey || e.metaKey || !matchMedia('(min-width: 62rem) and (min-height: 34rem)').matches) return;
+        e.preventDefault();
+        const o = document.createElement('iframe');
+        o.src = 'oyun/'; o.title = "Saatçinin Evi"; o.allow = 'autoplay; fullscreen';
+        o.onload = () => o.focus();
+        cerceve.replaceChildren(o);
+        dugme.textContent = 'Tam ekran aç';
+      });
+    </script>
+  </body>
+</html>

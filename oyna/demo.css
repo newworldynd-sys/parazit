@@ -1,0 +1,47 @@
+/* Tarayıcı demolarının ortak sayfası (tools/site_demo.py üretir); renk ve başlık yazısı sayfanın body etiketinden gelir. */
+body { background: var(--alt); color: var(--yazi);  }
+h1, h2 { font-family: var(--bas); font-weight: 700; }
+
+.oyna { background: var(--zemin); padding: clamp(1.5rem, 3vw, 2.5rem) var(--kenar); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 7vw, 7rem); align-items: center; min-height: calc(100svh - var(--cubuk)); }
+.soz { justify-self: end; max-width: 33rem; }
+.soz h1 { font-size: clamp(3.2rem, 7vw, 6.4rem); line-height: .95; margin-bottom: 1.5rem; }
+.soz p { font-size: 1.3rem; line-height: 1.45; }
+.soz p + p { margin-top: .8rem; }
+.soz .basla { margin-top: 2rem; }
+.dugme { display: inline-block; background: var(--dugme); color: var(--dyazi); font: 700 1.5rem/1.1 var(--bas); text-decoration: none; padding: 1.1rem 2.8rem; border-radius: 14px; box-shadow: 0 5px 0 color-mix(in srgb, var(--dugme) 55%, #000); }
+.dugme:hover { filter: brightness(1.1); }
+.dugme:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--dugme) 55%, #000); }
+.soz .bilgi { font-size: 1.05rem; margin-top: 1.5rem; }
+.cerceve { height: min(calc(100svh - var(--cubuk) - 5rem), 60rem); min-height: 30rem; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: #000; border: 1px solid color-mix(in srgb, var(--yazi) 30%, transparent); cursor: pointer; }
+.cerceve img, .cerceve iframe { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+
+.neler { padding: clamp(3.5rem, 7vw, 6rem) var(--kenar); }
+.neler ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); max-width: 66rem; margin-inline: auto; }
+.neler img { width: 100%; border-radius: 16px; }
+.neler h2 { font-family: var(--bas2); font-size: 1.5rem; line-height: 1.1; margin: 1rem 0 0; }
+.neler li p { font-size: 1.12rem; line-height: 1.45; }
+.neler .bilgi { max-width: 80rem; margin: 3rem auto 0; opacity: .8; }
+
+body > footer { margin: 0; padding: 1.6rem var(--kenar) 2.4rem; border-top: 1px solid color-mix(in srgb, var(--yazi) 20%, transparent); opacity: .8; }
+
+@media (max-width: 62rem), (max-height: 34rem) {
+  .oyna { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 2.5rem 0; }
+  .soz { justify-self: start; }
+  .cerceve { height: auto; min-height: 0; width: min(22rem, 82%); aspect-ratio: 9 / 9; margin-inline: auto; border-bottom: 0; border-radius: 24px 24px 0 0; }
+  .cerceve img { object-position: 50% 0; }
+  .neler ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--kenar) * -1); padding-inline: var(--kenar); scroll-padding-inline: var(--kenar); scrollbar-width: none; }
+  .neler li { flex: 0 0 min(15rem, 66vw); scroll-snap-align: start; }
+}
+
+.neler .tam { text-align: center; font-size: clamp(1.7rem, 3.6vw, 2.8rem); max-width: 24em; margin: 0 auto clamp(2rem, 4vw, 3.5rem); text-wrap: balance; }
+.neler .yakinda { display: block; width: max-content; margin: 3rem auto 0; background: var(--yazi); color: var(--zemin); }
+.soz p { max-width: 31rem; }
+
+/* yatay oyunlar: pencere sözün altında, geniş durur */
+.yatay .oyna { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 2rem; }
+.yatay .soz { justify-self: center; text-align: center; max-width: 46rem; }
+.yatay .soz h1 { margin-bottom: .8rem; }
+.yatay .soz p { margin-inline: auto; }
+.yatay .cerceve { aspect-ratio: 16 / 9; height: auto; min-height: 0; width: min(100%, 76rem, calc((100svh - 6rem) * 16 / 9)); border-radius: 12px; }
+.dik-uyari { display: none; }
+@media (max-width: 47.5rem) and (orientation: portrait) { .dik-uyari { display: block; } }
