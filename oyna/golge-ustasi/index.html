@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gölge Ustası: tarayıcı demosu</title>
+    <meta name="description" content="Lambayı kaydır, düşen gölgelerden köprü kur. Işık ve gölge bulmacası; ilk dört odayı tarayıcıda oyna.">
+    <meta name="theme-color" content="#0b1221">
+    <link rel="icon" href="../../gorsel/studyo-32.png" sizes="32x32">
+    <link rel="canonical" href="https://yenidunyaworks.com/oyna/golge-ustasi/">
+    <meta property="og:title" content="Gölge Ustası: tarayıcı demosu">
+    <meta property="og:description" content="Lambayı kaydır, düşen gölgelerden köprü kur. Işık ve gölge bulmacası; ilk dört odayı tarayıcıda oyna.">
+    <meta property="og:image" content="https://yenidunyaworks.com/oyna/golge-ustasi/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://yenidunyaworks.com/oyna/golge-ustasi/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../../studyo.css?v=20270101c">
+    <link rel="stylesheet" href="../demo.css?v=20270101c">
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
+  </head>
+  <body class="yatay" style='--zemin:#0b1221;--yazi:#f0e6d4;--dugme:#edba77;--dyazi:#0b1221;--alt:#080d18;--bas:"Bellota", sans-serif;--bas2:"Bellota", sans-serif'>
+    <header class="ust">
+      <a class="ad-yazi" href="../../">YenidunyaWorks</a>
+      <nav aria-label="Site"><a href="../../#demolar">Öteki demolar</a></nav>
+    </header>
+    <main>
+      <section class="oyna">
+        <div class="soz">
+          <h1>Gölge Ustası</h1>
+          <p>Sabah kepenk kalkınca fener ustasının gölgesi yerde kalıyor. O gölge sensin.</p><p>Lambayı kaydır, gölgelerin üstünde yürü, ustanın izini sür.</p>
+          <p class="basla"><a class="dugme" id="basla" href="oyun/">Demoyu oyna</a></p>
+          <p class="bilgi">Demoda ilk dört oda ve üç kısa ders var. Ücretsiz, üyelik yok. İlk açılışta yaklaşık 21 MB iner.</p>
+          <p class="bilgi dik-uyari">Telefonda yan çevirerek oyna.</p>
+        </div>
+        <div class="cerceve" id="cerceve"><img src="kapak.webp" alt="Gölge Ustası oyunundan bir kare" width="1280" height="720"></div>
+      </section>
+      <section class="neler">
+        <h2 class="tam">Tam oyunda üç perde, yirmi beş oda ve iki ayrı son var.</h2>
+        <ul><li><img src="../../gorsel/oyunlar/golge-kule.webp" alt="" loading="lazy"><h2>Saat Kulesi</h2></li><li><img src="../../gorsel/oyunlar/golge-hamam.webp" alt="" loading="lazy"><h2>Hamam Kubbesi</h2></li><li><img src="../../gorsel/oyunlar/golge-degirmen.webp" alt="" loading="lazy"><h2>Rüzgâr Değirmeni</h2></li></ul>
+        <p class="yakinda">Yakında Google Play’de</p>
+      </section>
+    </main>
+    <footer><span>© 2027 YenidunyaWorks</span><a href="mailto:contact@yenidunyaworks.com">contact@yenidunyaworks.com</a></footer>
+    <script>
+      // Geniş ekranda oyun sayfanın içinde açılır, telefonda kendi sayfasında tam ekran.
+      const dugme = document.getElementById('basla'), cerceve = document.getElementById('cerceve');
+      cerceve.addEventListener('click', () => dugme.click());
+      dugme.addEventListener('click', e => {
+        if (cerceve.querySelector('iframe') || e.ctrlKey || e.metaKey || !matchMedia('(min-width: 62rem) and (min-height: 34rem)').matches) return;
+        e.preventDefault();
+        const o = document.createElement('iframe');
+        o.src = 'oyun/'; o.title = "Gölge Ustası"; o.allow = 'autoplay; fullscreen';
+        o.onload = () => o.focus();
+        cerceve.replaceChildren(o);
+        dugme.textContent = 'Tam ekran aç';
+      });
+    </script>
+  </body>
+</html>
