@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>YenidunyaWorks: bağımsız oyun stüdyosu</title>
-    <meta name="description" content="Türkiye’de bağımsız bir oyun stüdyosu. Parazit Steam’de, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası ve Saniye Hırsızı yakında Google Play’de. Tahsildar ve Mühür Android için geliştiriliyor.">
+    <meta name="description" content="Türkiye’de bağımsız bir oyun stüdyosu. Parazit Steam’de, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası ve Saniye Hırsızı yakında Google Play’de. Tahsildar, Mühür ve Ekle Android için geliştiriliyor.">
     <meta name="theme-color" content="#050506">
     <link rel="icon" href="gorsel/studyo-32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="gorsel/studyo-180.png">
@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="en" href="https://yenidunyaworks.com/en/">
     <link rel="alternate" hreflang="x-default" href="https://yenidunyaworks.com/en/">
     <meta property="og:title" content="YenidunyaWorks">
-    <meta property="og:description" content="Sekiz oyun yolda: Parazit, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası, Saniye Hırsızı, Tahsildar ve Mühür.">
+    <meta property="og:description" content="Dokuz oyun yolda: Parazit, Tepsi, Sıçra, Saatçinin Evi, Gölge Ustası, Saniye Hırsızı, Tahsildar, Mühür ve Ekle.">
     <meta property="og:image" content="https://yenidunyaworks.com/gorsel/og-studyo.jpg?v=20261231a">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="yazi/archivo.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="studyo.css?v=20270101b">
+    <link rel="stylesheet" href="studyo.css?v=20270101c">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
   </head>
@@ -38,21 +38,23 @@
     </header>
 
     <main>
-      <!-- AÇILIŞ: sekiz pano. Parazit açık başlar; fare üstüne gelince ya da dokununca pano genişler (studyo.js). -->
+      <!-- AÇILIŞ: on pano. Parazit açık başlar; fare üstüne gelince ya da dokununca pano genişler (studyo.js). -->
       <ul class="panolar" aria-label="Oyunlarımız">
-        <li class="acik" style="--dip:#07090a;--odak:50%;--odak-dik:14%"><a href="#parazit"><img src="gorsel/oyunlar/panel-parazit.webp" alt="" width="1024" height="1230"><span class="kisa" aria-hidden="true">Parazit</span><span class="uzun"><img src="gorsel/oyunlar/parazit-logo-tr.webp" alt="Parazit: Ölü Kabuklar" width="900" height="449"><span>Öldüğünde bitmez. Başkasında devam eder.</span><em>Yakında Steam’de</em></span></a></li>
-        <li style="--dip:#45150f;--odak:42%;--odak-dik:42%"><a href="#tepsi"><img src="gorsel/oyunlar/panel-tepsi.webp" alt="" width="720" height="1130"><span class="kisa" aria-hidden="true">Tepsi</span><span class="uzun"><img src="gorsel/oyunlar/tepsi-logo.webp" alt="Tepsi" width="840" height="380"><span>Tepsi sallanıyor. Çayı dökmeden yetiştir.</span><em>Yakında Google Play’de</em></span></a></li>
-        <li style="--dip:#03120d;--odak:50%;--odak-dik:32%"><a href="#sicra"><img src="gorsel/oyunlar/panel-sicra.webp" alt="" width="1080" height="1050"><span class="kisa" aria-hidden="true">Sıçra</span><span class="uzun"><b style='font-family:"Archivo",Impact,sans-serif;font-stretch:62%;font-weight:900;color:#4dff97'>Sıçra</b><span>Her beden bir kaçış yolu.</span><em>Yakında Google Play’de</em></span></a></li>
-        <li style="--dip:#0d1822;--odak:50%;--odak-dik:46%"><a href="#saatcinin-evi"><img src="gorsel/oyunlar/panel-saatci.webp" alt="" width="1100" height="1100"><span class="kisa" aria-hidden="true">Saatçinin Evi</span><span class="uzun"><b style='font-family:"Vollkorn",Georgia,serif'>Saatçinin Evi</b><span>Evdeki her bulmaca aslında bir kilit.</span><em>Yakında Google Play’de</em></span></a></li>
-        <li style="--dip:#14172b;--odak:53%;--odak-dik:62%"><a href="#golge-ustasi"><img src="gorsel/oyunlar/panel-golge.webp" alt="" width="1386" height="896"><span class="kisa" aria-hidden="true">Gölge Ustası</span><span class="uzun"><b style='font-family:"Bellota",sans-serif'>Gölge Ustası</b><span>Lambayı kaydır, gölgenin üstünde yürü.</span><em>Yakında Google Play’de</em></span></a></li>
-        <li style="--dip:#311746;--odak:36%;--odak-dik:34%"><a href="#saniye-hirsizi"><img src="gorsel/oyunlar/panel-saniye.webp" alt="" width="1024" height="1180"><span class="kisa" aria-hidden="true">Saniye Hırsızı</span><span class="uzun"><b style='font-family:"Baloo",sans-serif;font-weight:800'>Saniye Hırsızı</b><span>Vakti bol olandan çal, yetişemeyene ver.</span><em>Yakında Google Play’de</em></span></a></li>
-        <li style="--dip:#160a24;--odak:62%;--odak-dik:12%"><a href="#tahsildar"><img src="gorsel/oyunlar/panel-tahsildar.webp" alt="" width="700" height="800"><span class="kisa" aria-hidden="true">Tahsildar</span><span class="uzun"><b style='font-family:"Archivo",Impact,sans-serif;font-stretch:125%;font-weight:900;color:#ff3d9a'>Tahsildar</b><span>Parayı topla, kime gideceğine sen karar ver.</span><em>Android için geliştiriliyor</em></span></a></li>
-        <li style="--dip:#160b07;--odak:50%;--odak-dik:32%"><a href="#muhur"><img src="gorsel/oyunlar/panel-muhur.webp" alt="" width="1020" height="1194"><span class="kisa" aria-hidden="true">Mühür</span><span class="uzun"><b style='font-family:"Cinzel",Georgia,serif'>Mühür</b><span>Taşları kır, Tekir’e yol aç.</span><em>Android için geliştiriliyor</em></span></a></li>
+        <li class="acik" style="--dip:#07090a;--odak:50%;--odak-dik:14%"><a href="#parazit" aria-label="Parazit"><img src="gorsel/oyunlar/panel-parazit.webp" alt="" width="1024" height="1230"><span class="kisa" aria-hidden="true">Parazit</span></a><div class="uzun"><img src="gorsel/oyunlar/parazit-logo-tr.webp" alt="" width="900" height="449"><span>Öldüğünde bitmez. Başkasında devam eder.</span><p><em>Yakında Steam’de</em></p></div></li>
+        <li style="--dip:#45150f;--odak:42%;--odak-dik:42%"><a href="#tepsi" aria-label="Tepsi"><img src="gorsel/oyunlar/panel-tepsi.webp" alt="" width="720" height="1130"><span class="kisa" aria-hidden="true">Tepsi</span></a><div class="uzun"><img src="gorsel/oyunlar/tepsi-logo.webp" alt="" width="840" height="380"><span>Tepsi sallanıyor. Çayı dökmeden yetiştir.</span><p><em>Yakında Google Play’de</em></p></div></li>
+        <li style="--dip:#03120d;--odak:50%;--odak-dik:32%"><a href="#sicra" aria-label="Sıçra"><img src="gorsel/oyunlar/panel-sicra.webp" alt="" width="1080" height="1050"><span class="kisa" aria-hidden="true">Sıçra</span></a><div class="uzun"><b style='font-family:"Archivo",Impact,sans-serif;font-stretch:62%;font-weight:900;color:#4dff97'>Sıçra</b><span>Her beden bir kaçış yolu.</span><p><em>Yakında Google Play’de</em><a class="demo" href="oyna/sicra/">Demoyu oyna</a></p></div></li>
+        <li style="--dip:#0d1822;--odak:50%;--odak-dik:46%"><a href="#saatcinin-evi" aria-label="Saatçinin Evi"><img src="gorsel/oyunlar/panel-saatci.webp" alt="" width="1100" height="1100"><span class="kisa" aria-hidden="true">Saatçinin Evi</span></a><div class="uzun"><b style='font-family:"Vollkorn",Georgia,serif'>Saatçinin Evi</b><span>Evdeki her bulmaca aslında bir kilit.</span><p><em>Yakında Google Play’de</em><a class="demo" href="oyna/saatcinin-evi/">Demoyu oyna</a></p></div></li>
+        <li style="--dip:#14172b;--odak:53%;--odak-dik:62%"><a href="#golge-ustasi" aria-label="Gölge Ustası"><img src="gorsel/oyunlar/panel-golge.webp" alt="" width="1386" height="896"><span class="kisa" aria-hidden="true">Gölge Ustası</span></a><div class="uzun"><b style='font-family:"Bellota",sans-serif'>Gölge Ustası</b><span>Lambayı kaydır, gölgenin üstünde yürü.</span><p><em>Yakında Google Play’de</em></p></div></li>
+        <li style="--dip:#311746;--odak:36%;--odak-dik:34%"><a href="#saniye-hirsizi" aria-label="Saniye Hırsızı"><img src="gorsel/oyunlar/panel-saniye.webp" alt="" width="1024" height="1180"><span class="kisa" aria-hidden="true">Saniye Hırsızı</span></a><div class="uzun"><b style='font-family:"Baloo",sans-serif;font-weight:800'>Saniye Hırsızı</b><span>Vakti bol olandan çal, yetişemeyene ver.</span><p><em>Yakında Google Play’de</em><a class="demo" href="oyna/saniye-hirsizi/">Demoyu oyna</a></p></div></li>
+        <li style="--dip:#160a24;--odak:62%;--odak-dik:12%"><a href="#tahsildar" aria-label="Tahsildar"><img src="gorsel/oyunlar/panel-tahsildar.webp" alt="" width="700" height="800"><span class="kisa" aria-hidden="true">Tahsildar</span></a><div class="uzun"><b style='font-family:"Archivo",Impact,sans-serif;font-stretch:125%;font-weight:900;color:#ff3d9a'>Tahsildar</b><span>Parayı topla, kime gideceğine sen karar ver.</span><p><em>Android için geliştiriliyor</em><a class="demo" href="oyna/tahsildar/">Demoyu oyna</a></p></div></li>
+        <li style="--dip:#160b07;--odak:50%;--odak-dik:32%"><a href="#muhur" aria-label="Mühür"><img src="gorsel/oyunlar/panel-muhur.webp" alt="" width="1020" height="1194"><span class="kisa" aria-hidden="true">Mühür</span></a><div class="uzun"><b style='font-family:"Cinzel",Georgia,serif'>Mühür</b><span>Taşları kır, Tekir’e yol aç.</span><p><em>Android için geliştiriliyor</em><a class="demo" href="oyna/muhur/">Demoyu oyna</a></p></div></li>
+        <li style="--dip:#1b2136;--odak:50%;--odak-dik:42%"><a href="oyna/ekle/" aria-label="Ekle"><img src="gorsel/oyunlar/panel-ekle.webp" alt="" width="1000" height="1100"><span class="kisa" aria-hidden="true">Ekle</span></a><div class="uzun"><b style='font-family:"Alegreya",Georgia,serif'>Ekle</b><span>Kelimeye ek tak, nesne değişsin.</span><p><em>Android için geliştiriliyor</em><a class="demo" href="oyna/ekle/">Demoyu oyna</a></p></div></li>
+        <li style="--dip:#8d2b1f;--odak:50%;--odak-dik:38%"><a href="#tart-bakalim" aria-label="Tart Bakalım"><img src="oyna/tart-bakalim/terazi.webp" alt="" width="1080" height="888"><span class="kisa" aria-hidden="true">Tart Bakalım</span></a><div class="uzun"><b style='font-family:"Alfa",Rockwell,serif;font-weight:400'>Tart Bakalım</b><span>Fil mi ağır, karınca mı?</span><p><em>Tarayıcıda, ücretsiz</em><a class="demo" href="oyna/tart-bakalim/">Hemen oyna</a></p></div></li>
       </ul>
 
       <section class="giris">
         <h1>Her oyun yeni bir dünya.</h1>
-        <p>YenidunyaWorks, Türkiye’de bağımsız bir oyun stüdyosu. Şu an sekiz oyun geliştiriyoruz: Parazit bilgisayara, öteki yedisi telefona geliyor. Tart Bakalım’ı ise hemen oynayabilirsin.</p>
+        <p>YenidunyaWorks, Türkiye’de bağımsız bir oyun stüdyosu. Şu an dokuz oyun geliştiriyoruz: Parazit bilgisayara, öteki sekizi telefona geliyor. Tart Bakalım’ı ise hemen oynayabilirsin.</p>
       </section>
 
       <!-- Tarayıcıda oynanan oyun: dosyaları oyna/tart-bakalim/ altında -->
@@ -129,7 +131,7 @@
             <p>Gece kuryesisin. Son paketini bir laboratuvara bıraktın, kavanozda uyandın. Bedenini geri almak için başkalarınınkine sıçrıyorsun, ama girdiğin her beden birkaç saniyede çürüyor.</p>
             <p>Laboratuvardan gece trenine, maskeli balodan fırtınadaki gemiye kadar kaç.</p>
               <p class="yakinda">Yakında Google Play’de</p>
-              <p class="demo-bag"><a href="oyna/sicra/">Demoyu tarayıcıda oyna</a></p>
+              <p class="demo-bag"><a href="oyna/sicra/">Demoyu oyna</a></p>
             </div>
             <div class="serit"><img src="gorsel/oyunlar/sicra-balo-tr.webp" alt="Sıçra afişi: maskeli baloda yeşil bir gölge. Kimse seni tanımıyor, öyle kalsın." width="760" height="950" loading="lazy"><img src="gorsel/oyunlar/sicra-tren-tr.webp" alt="Sıçra afişi: kopan vagondan ötekine sıçrayan yeşil numune. Bileti olmayan, vagonuyla birlikte iner." width="760" height="950" loading="lazy"></div>
           </div>
@@ -144,7 +146,7 @@
             <p>Eski ustanın evindesin. Sana bir defter bırakmış: evdeki her düzenek, bodrumdaki büyük bir makinenin parçası.</p>
             <p>Dişlileri, kitapları, camları, melodileri ve suyu yerine koydukça ustanın neyi sakladığını öğreniyorsun. İnternet gerekmiyor.</p>
             <p class="yakinda">Yakında Google Play’de</p>
-            <p class="demo-bag"><a href="oyna/saatcinin-evi/">Demoyu tarayıcıda oyna</a></p>
+            <p class="demo-bag"><a href="oyna/saatcinin-evi/">Demoyu oyna</a></p>
             <img src="gorsel/oyunlar/saatci-usta.webp" alt="" width="864" height="1152" loading="lazy" class="usta">
           </div>
           <div class="ev">
@@ -186,7 +188,7 @@
             <p>Sahne kendi kendine akıyor. Vakti bol olandan bir saniye çalarsın, o donar. Yetişemeyene verirsin, o fırlar. Hiçbir saniye kaybolmaz, yalnızca el değiştirir.</p>
             <p>Kediyi karşıya geçir, bahçıvanı arılardan kurtar, müze bekçisini tam zamanında durdur. Otuz kısa bölüm.</p>
             <p class="yakinda">Yakında Google Play’de</p>
-            <p class="demo-bag"><a href="oyna/saniye-hirsizi/">Demoyu tarayıcıda oyna</a></p>
+            <p class="demo-bag"><a href="oyna/saniye-hirsizi/">Demoyu oyna</a></p>
           </div>
           <img src="gorsel/oyunlar/saniye-tik.webp" alt="Tık: altın cep saati kafalı, mor pelerinli küçük hırsız" width="900" height="900" loading="lazy" class="tik">
         </div>
@@ -204,7 +206,7 @@
           <div>
             <h2>Tahsildar</h2>
             <p class="yakinda">Android için geliştiriliyor</p>
-            <p class="demo-bag"><a href="oyna/tahsildar/">Demoyu tarayıcıda oyna</a></p>
+            <p class="demo-bag"><a href="oyna/tahsildar/">Demoyu oyna</a></p>
           </div>
           <div class="anlat">
             <p class="tur">1986 İstanbul’unda bir dövüş oyunu</p>
@@ -234,7 +236,7 @@
             <p>Eşleştirdiğin taşlar kırılır, yerlerine yenisi düşmez. Açılan boşluktan kum akar, su yayılır, lav ilerler. Tekir’i kapıya sağ salim ulaştır.</p>
             <p class="taslar" role="img" aria-label="Oyunun taşları: lale, su damlası, güneş ve ay"><img src="gorsel/oyunlar/muhur-tas-1.webp" alt="" width="192" height="192" loading="lazy"><img src="gorsel/oyunlar/muhur-tas-2.webp" alt="" width="192" height="192" loading="lazy"><img src="gorsel/oyunlar/muhur-tas-3.webp" alt="" width="192" height="192" loading="lazy"><img src="gorsel/oyunlar/muhur-tas-4.webp" alt="" width="192" height="192" loading="lazy"></p>
             <p class="yakinda">Android için geliştiriliyor</p>
-            <p class="demo-bag"><a href="oyna/muhur/">Demoyu tarayıcıda oyna</a></p>
+            <p class="demo-bag"><a href="oyna/muhur/">Demoyu oyna</a></p>
           </div>
         </div>
         <div class="serit">
