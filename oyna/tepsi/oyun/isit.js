@@ -4,11 +4,14 @@ window.ISIT=async(c,D)=>{
  const Q=D.k.map(k=>k.map(i=>D.s[i]).join('\n')),K=D.p.map(p=>({s:p[0].map(([y,i])=>[y,Q[i]]),a:p[1],t:p[2]||undefined}));
  const t=performance.now(),g=c.getContext('webgl2',{alpha:true,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false});
  if(!g)return;for(const e of g.getSupportedExtensions())g.getExtension(e);
- const x=g.getExtension('KHR_parallel_shader_compile'),say={bulunan:0,yok:0};window.ISAY=say;
+ const x=g.getExtension('KHR_parallel_shader_compile'),say={bulunan:0,yok:0};window.ISAY=say;{const e=g.getExtension('WEBGL_debug_renderer_info');window.ISGPU=(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'')+(x?'':' (toplu derleme yok)')}
  const sh=new Map,hazir=new Map,an=(s,a,v)=>s.map(h=>h.join('\u0001')).sort().join('\u0002')+JSON.stringify(a)+JSON.stringify(v||0);
  const L=K.map(k=>{const p=g.createProgram();for(const[y,s]of k.s){const q=y+s;let h=sh.get(q);if(!h){h=g.createShader(y);g.shaderSource(h,s);g.compileShader(h);sh.set(q,h)}g.attachShader(p,h)}
   for(const[i,n]of k.a)g.bindAttribLocation(p,i,n);if(k.t)g.transformFeedbackVaryings(p,...k.t);g.linkProgram(p);hazir.set(an(k.s,k.a,k.t),p);return p});
- if(x)for(;;){const b=L.filter(p=>g.getProgramParameter(p,x.COMPLETION_STATUS_KHR)).length;if(b===L.length||performance.now()-t>60000)break;await new Promise(r=>setTimeout(r,60))}
+ // Biten program bekletilir; 60 sn hic ilerlemezse birakilir (yavas telefonda yarida kesmek ayni isi ikinci kez derletiyordu).
+ const dur=b=>window.ISDUR&&window.ISDUR(b,L.length),uyu=m=>new Promise(r=>setTimeout(r,m));
+ if(x)for(let son=-1,an0=t;;){const b=L.filter(p=>g.getProgramParameter(p,x.COMPLETION_STATUS_KHR)).length,n=performance.now();if(b!==son){son=b;an0=n;dur(b)}if(b===L.length||n-an0>60000)break;await uyu(100)}
+ else for(let i=0;i<L.length;i++){g.getProgramParameter(L[i],g.LINK_STATUS);if(i%4===3){dur(i+1);await uyu(0)}}
  for(const[k,p]of hazir)if(x&&!g.getProgramParameter(p,x.COMPLETION_STATUS_KHR)||!g.getProgramParameter(p,g.LINK_STATUS))hazir.delete(k);
  window.ISURE=[L.length,hazir.size,Math.round(performance.now()-t)];
  const S=new WeakMap,P=new WeakMap,M=new WeakMap,o={};for(const k in g)if(typeof g[k]==='function')o[k]=g[k].bind(g);
