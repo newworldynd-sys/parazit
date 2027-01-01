@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tart Bakalım: tarayıcıda oyna</title>
+    <meta name="description" content="Türkçe kelime ve terazi bulmacası. Harflerden kelime yaz, kefeye koy, teraziyi dengele. Ücretsiz, tarayıcıda oynanır.">
+    <meta name="theme-color" content="#e2523e">
+    <link rel="icon" href="ikon.png">
+    <link rel="canonical" href="https://yenidunyaworks.com/oyna/tart-bakalim/">
+    <meta property="og:title" content="Tart Bakalım">
+    <meta property="og:description" content="Fil mi ağır, karınca mı? Kelimeleri anlamlarıyla tart. Tarayıcıda oyna.">
+    <meta property="og:image" content="https://yenidunyaworks.com/oyna/tart-bakalim/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://yenidunyaworks.com/oyna/tart-bakalim/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../../studyo.css?v=20270101a">
+    <link rel="stylesheet" href="sayfa.css?v=20270101a">
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5ee09957ade4e6d9fecace0fcfb5eaa"}'></script>
+  </head>
+  <body>
+    <header class="ust">
+      <a class="ad-yazi" href="../../">YenidunyaWorks</a>
+      <nav aria-label="Site"><a href="../../#tepsi">Öteki oyunlar</a></nav>
+    </header>
+
+    <main>
+      <section class="oyna">
+        <div class="soz">
+          <h1>Tart Bakalım</h1>
+          <p>Fil üç harf, karınca yedi. Ama kefeye koyunca fil ağır basar: burada kelimeyi anlamı tartar.</p>
+          <p>Verilen harflerden kelime yaz, kefeye koy, teraziyi dengele.</p>
+          <p class="basla"><a class="dugme" id="basla" href="oyun/">Oyna</a></p>
+          <p class="bilgi">Ücretsiz, üyelik yok. İlk açılışta yaklaşık 12 MB iner.</p>
+        </div>
+        <div class="cerceve" id="cerceve"><img src="kapak.webp" alt="Oyunun ana sayfası: terazide TART ve BAKALIM kelimeleri" width="540" height="960"></div>
+      </section>
+
+      <section class="neler">
+        <ul>
+          <li><img src="bolum.webp" alt="71. bölüm: pusula ve turp, gofret ve kınayla dengede" width="540" height="960" loading="lazy"><h2>110 bölüm</h2><p>Kelimeler çoğaldıkça dengeyi bulmak zorlaşır.</p></li>
+          <li><img src="hangisi.webp" alt="Hangisi ağır? oyununda ayna ile piyano" width="540" height="960" loading="lazy"><h2>Hangisi ağır?</h2><p>30, 60 ya da 120 saniyede kaç tane bilirsin?</p></li>
+          <li><img src="duello.webp" alt="Düello: kırmızı ve mavi oyuncunun kelimeleri terazide" width="540" height="960" loading="lazy"><h2>Düello</h2><p>Yanındakiyle ya da bilgisayarla sırayla kelime koy.</p></li>
+          <li><img src="su.webp" alt="Su terazisi: at kelimesi suda yüzüyor" width="540" height="960" loading="lazy"><h2>Tuhaf teraziler</h2><p>Ay’da, suyun içinde ya da delik kefede tart.</p></li>
+        </ul>
+        <p class="bilgi">İlerlemen bu tarayıcıda saklanır. Sıralamaya girmek için bir ad yazman gerekir; yazdığın ad ve puanın herkese görünür.</p>
+      </section>
+    </main>
+
+    <footer><span>© 2027 YenidunyaWorks</span><a href="mailto:contact@yenidunyaworks.com">contact@yenidunyaworks.com</a></footer>
+
+    <script>
+      // Geniş ekranda oyun sayfanın içinde açılır, telefonda kendi sayfasında tam ekran.
+      const dugme = document.getElementById('basla'), cerceve = document.getElementById('cerceve');
+      cerceve.addEventListener('click', () => dugme.click());
+      dugme.addEventListener('click', e => {
+        if (cerceve.querySelector('iframe') || e.ctrlKey || e.metaKey || !matchMedia('(min-width: 62rem) and (min-height: 34rem)').matches) return;
+        e.preventDefault();
+        const o = document.createElement('iframe');
+        o.src = 'oyun/'; o.title = 'Tart Bakalım'; o.allow = 'autoplay; clipboard-write';
+        o.onload = () => o.focus();
+        cerceve.replaceChildren(o);
+        dugme.textContent = 'Tam ekran aç';
+      });
+    </script>
+  </body>
+</html>

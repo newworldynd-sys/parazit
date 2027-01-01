@@ -10,6 +10,7 @@
 @font-face { font-family: "Baloo"; src: url("yazi/baloo-2-ext.woff2") format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0100-0130, U+0132-02BA; }
 
 @font-face { font-family: "Cinzel"; src: url("yazi/cinzel.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Alfa"; src: url("yazi/alfa-slab.woff2") format("woff2"); font-display: swap; }
 
 @view-transition { navigation: auto; }
 
@@ -73,6 +74,14 @@ h1, h2 { text-wrap: balance; line-height: 1; }
 .serit { display: grid; gap: clamp(.7rem, 1.3vw, 1.2rem); }
 .serit figcaption { margin-top: .6rem; font-weight: 600; }
 .serit img { width: 100%; }
+
+/* ---------- Tart Bakalım (tarayıcıda oynanır) ---------- */
+.tart { --zemin: #e2523e; --murekkep: #fff6ea; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 6vw, 6rem); align-items: end; padding-bottom: 0; border-bottom: 6px solid #f2b233; }
+.tart .anlat { align-self: center; padding-bottom: clamp(2rem, 5vw, 5rem); }
+.tart h2 { font-family: "Alfa", Rockwell, Georgia, serif; font-weight: 400; font-size: clamp(3rem, 6.6vw, 6rem); }
+.tart .yakinda { background: #f2b233; color: #2b1830; text-decoration: none; }
+.tart .yakinda:hover { background: #ffc24a; }
+.tart img { width: 100%; }
 
 /* ---------- Parazit ---------- */
 .parazit { --zemin: #07090a; --murekkep: #eceee9; position: relative; isolation: isolate; padding-top: clamp(5rem, 14vw, 12rem); }
@@ -183,6 +192,8 @@ footer { margin-top: var(--bosluk); padding: 1.6rem 0 2.4rem; border-top: 1px so
   .muhur .kuyu { max-width: 34rem; }
 }
 @media (max-width: 47.5rem) {
+  .tart { grid-template-columns: minmax(0, 1fr); }
+  .tart .anlat { padding-bottom: 0; }
   :root { --cubuk: 3.5rem; }
   .ust nav .genis-ekran { display: none; }
   .ad-yazi { font-size: 1.1rem; }

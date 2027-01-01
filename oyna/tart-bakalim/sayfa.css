@@ -1,0 +1,37 @@
+/* Tart Bakalım sayfası: oyunun kendi renkleri ve yazıları. Üst çubuk studyo.css'ten gelir. */
+@font-face { font-family: "Alfa"; src: url("../../yazi/alfa-slab.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../../yazi/barlow.woff2") format("woff2"); font-display: swap; }
+
+body { background: #2b1830; color: #fff6ea; font-family: "Barlow", system-ui, sans-serif; }
+h1, h2 { font-family: "Alfa", Rockwell, Georgia, serif; font-weight: 400; }
+
+.oyna { background: #e2523e; border-bottom: 6px solid #f2b233; padding: clamp(1.5rem, 3vw, 2.5rem) var(--kenar); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 7vw, 7rem); align-items: center; min-height: calc(100svh - var(--cubuk)); }
+.soz { justify-self: end; max-width: 33rem; }
+.soz h1 { font-size: clamp(3.2rem, 7vw, 6.4rem); line-height: .95; margin-bottom: 1.5rem; }
+.soz p { font-size: 1.3rem; line-height: 1.45; }
+.soz p + p { margin-top: .8rem; }
+.soz .basla { margin-top: 2rem; }
+.dugme { display: inline-block; background: #f2b233; color: #2b1830; font: 400 1.6rem/1 "Alfa", Rockwell, serif; text-decoration: none; padding: 1.1rem 2.8rem; border-radius: 14px; box-shadow: 0 6px 0 #2b1830; }
+.dugme:hover { background: #ffc24a; }
+.dugme:active { transform: translateY(4px); box-shadow: 0 2px 0 #2b1830; }
+.soz .bilgi { font-size: 1.05rem; margin-top: 1.5rem; }
+.cerceve { height: min(calc(100svh - var(--cubuk) - 5rem), 60rem); min-height: 30rem; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: #2b1830; border: 8px solid #2b1830; cursor: pointer; }
+.cerceve img, .cerceve iframe { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+
+.neler { padding: clamp(3.5rem, 7vw, 6rem) var(--kenar); }
+.neler ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); max-width: 80rem; margin-inline: auto; }
+.neler img { width: 100%; border-radius: 16px; }
+.neler h2 { font-size: 1.5rem; line-height: 1.1; color: #f2b233; margin: 1.2rem 0 .5rem; }
+.neler li p { font-size: 1.12rem; line-height: 1.45; }
+.neler .bilgi { max-width: 80rem; margin: 3rem auto 0; color: #d8c9d6; }
+
+body > footer { margin: 0; padding: 1.6rem var(--kenar) 2.4rem; border-top: 1px solid #4b3352; color: #d8c9d6; }
+
+@media (max-width: 62rem), (max-height: 34rem) {
+  .oyna { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 2.5rem 0; }
+  .soz { justify-self: start; }
+  .cerceve { height: auto; min-height: 0; width: min(22rem, 82%); aspect-ratio: 9 / 9; margin-inline: auto; border-bottom: 0; border-radius: 24px 24px 0 0; }
+  .cerceve img { object-position: 50% 0; }
+  .neler ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--kenar) * -1); padding-inline: var(--kenar); scroll-padding-inline: var(--kenar); scrollbar-width: none; }
+  .neler li { flex: 0 0 min(15rem, 66vw); scroll-snap-align: start; }
+}
