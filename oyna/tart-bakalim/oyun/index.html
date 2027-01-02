@@ -23,7 +23,7 @@ if(devicePixelRatio<2)Object.defineProperty(window,'devicePixelRatio',{value:2})
 const Ses=window.AudioContext||window.webkitAudioContext,sesler=[];
 window.AudioContext=window.webkitAudioContext=class extends Ses{constructor(...a){super(...a);sesler.push(this)}};
 document.addEventListener('visibilitychange',()=>sesler.forEach(s=>document.hidden?s.suspend():s.resume()));
-window.SIRALAMA='https://agir-soz.akip--loudflare.workers.dev';
+window.SIRALAMA='https://agir-soz.akip--loudflare.workers.dev',(()=>{if(/[?&]dil=en/.test(location.search))Object.defineProperty(navigator,'languages',{value:['en']});if(/^tr/i.test(navigator.languages[0]))return;const q=s=>document.querySelector(s);document.documentElement.lang='en';document.title=q('#bekle b').textContent='Weigh It Up';Object.defineProperty(document,'title',{get:()=>'Weigh It Up',set(){}});q('#yazi').textContent='Setting up the scale'})();
 }
 </script>
 <!--indir--><script src="indir.js?v=e3f90638"></script>
@@ -31,7 +31,7 @@ window.SIRALAMA='https://agir-soz.akip--loudflare.workers.dev';
 <script src="index.js"></script>
 <script>
 {
-const ayar={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":1988508,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const ayar={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":2117096,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const yaz=document.getElementById('yazi'),hata=e=>{yaz.textContent='Açılamadı: '+(e.message||e)};
 const eksik=Engine.getMissingFeatures({threads:false});
 if(eksik.length)hata(eksik.join(', '));
